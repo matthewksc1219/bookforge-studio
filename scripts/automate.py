@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-合書工坊 BookForge Studio 一鍵流水線
+合書工坊 BookForge Studio by LightSalt 一鍵流水線
 測試 (Node + Python) → 三語檢查 → 密鑰掃描 → 打包 zip + SHA-256 → manifest.json → 合併報告
 
 用法:
@@ -115,7 +115,7 @@ def package_zip():
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="BookForge Studio 一鍵流水線：測試→三語→密鑰掃描→打包→manifest→合併報告")
+    parser = argparse.ArgumentParser(description="合書工坊 BookForge Studio by LightSalt 一鍵流水線：測試→三語→密鑰掃描→打包→manifest→合併報告")
     parser.add_argument("--skip-zip", action="store_true", help="跳過打包 zip（仍出 manifest 與報告）")
     parser.add_argument("--skip-tests", action="store_true", help="跳過測試（只做掃描／打包；慎用）")
     args = parser.parse_args(argv)
@@ -152,7 +152,7 @@ def main(argv=None) -> int:
 
     DIST.mkdir(exist_ok=True)
     manifest = {
-        "app": "BookForge Studio",
+        "app": "合書工坊 BookForge Studio by LightSalt",
         "nameZhHant": "合書工坊",
         "version": VERSION,
         "generatedAt": datetime.now(timezone.utc).isoformat(),

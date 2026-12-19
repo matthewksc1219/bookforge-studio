@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-合書工坊 BookForge Studio CLI v1.0.0
+合書工坊 BookForge Studio by LightSalt CLI v1.0.0
 繁體中文：批量合併 TXT／Markdown／HTML／圖片清單，輸出 HTML／Markdown／EPUB／項目 JSON。
 简体中文：批量合并 TXT／Markdown／HTML／图片清单，输出 HTML／Markdown／EPUB／项目 JSON。
 English: Batch-merge TXT/Markdown/HTML/image lists into HTML, Markdown, EPUB or project JSON.
@@ -25,7 +25,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 VERSION = "1.0.0"
-APP_NAME = "BookForge Studio"
+APP_NAME = "合書工坊 BookForge Studio by LightSalt"
 TEXT_EXTS = {".txt", ".md", ".markdown", ".html", ".htm"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"}
 PAGE_CHARS = {"A4": 1800, "A5": 1100, "B5": 1400, "Letter": 1700}
@@ -560,9 +560,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bookforge",
         description=(
-            "合書工坊 BookForge Studio — 批量合併文件、圖片清單，排版成書，輸出 HTML／Markdown／EPUB／項目 JSON。\n"
-            "合书工坊 BookForge Studio — 批量合并文件、图片清单，排版成书，输出 HTML／Markdown／EPUB／项目 JSON。\n"
-            "BookForge Studio — batch-merge documents and image lists into a book: HTML, Markdown, EPUB or project JSON."
+            "合書工坊 BookForge Studio by LightSalt — 批量合併文件、圖片清單，排版成書，輸出 HTML／Markdown／EPUB／項目 JSON。\n"
+            "合书工坊 BookForge Studio by LightSalt — 批量合并文件、图片清单，排版成书，输出 HTML／Markdown／EPUB／项目 JSON。\n"
+            "BookForge Studio by LightSalt （合書工坊） — batch-merge documents and image lists into a book: HTML, Markdown, EPUB or project JSON."
         ),
         epilog=(
             "例子 / 例子 / Examples:\n"

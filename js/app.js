@@ -1,4 +1,4 @@
-/* BookForge Studio app — browser UI. All processing local; CDN engines only. */
+/* 合書工坊 BookForge Studio by LightSalt app — browser UI. All processing local; CDN engines only. */
 (function () {
   'use strict';
   var Core = window.BookForgeCore, I18N = window.BookForgeI18N;
@@ -46,7 +46,7 @@
   /* ---------- i18n / prefs UI ---------- */
   function applyI18n() {
     document.documentElement.lang = prefs.lang;
-    document.title = t('appTitle') + ' BookForge Studio';
+    document.title = t('appTitle');
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });

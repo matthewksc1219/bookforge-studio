@@ -1,16 +1,16 @@
-# 名稱與設計：《合書工坊 BookForge Studio》
+# 名稱與設計：《合書工坊 BookForge Studio by LightSalt》
 
-查核日期：2026-12-19。工作名已定為《合書工坊 BookForge Studio》、repo slug `bookforge-studio`；正式採用／公開品牌前必須完成商標、域名、社交帳號正式查核（見下「重要發現」）。
+查核日期：2026-12-19。名稱已定為《合書工坊 BookForge Studio by LightSalt》（中文「合書工坊」為主名，英文名加 by LightSalt 區分）、repo slug `bookforge-studio`（不變）；正式採用／公開品牌前必須完成商標、域名、社交帳號正式查核（見下「重要發現」）。
 
 ## 名稱候選（3 個）
 
 | 候選 | 繁體名 | 英文名 | 理由 | 風險 |
 |---|---|---|---|---|
-| 1（推薦，工作名） | 合書工坊 | BookForge Studio | 「合」點出多來源合併、「工坊」親切手作感；英文 Forge 有鍛造書本意象 | 英文名已有同名同類產品（見下），公開前或需改英文名／加副標區分 |
+| 1（已採用） | 合書工坊 | BookForge Studio by LightSalt | 「合」點出多來源合併、「工坊」親切手作感；英文 Forge 有鍛造書本意象，by LightSalt 作品牌區分 | 英文名主體「BookForge Studio」已有同名同類產品（見下），加 by LightSalt 區分後公開前仍須正式查核 |
 | 2 | 書頁工坊 | PageForge Studio | 突出排版頁面、易記 | Forge 類名常見，查核工作量相若 |
 | 3 | 合卷書房 | BoundTogether Studio | 「合卷」文雅、書房溫暖，適合教會／長者 | 英文較長、搜尋性弱 |
 
-推薦：保留中文名「合書工坊」為主品牌（香港用字、易記、與功能貼合）；英文名在正式查核後決定沿用 BookForge Studio（加地區／副標）或改用候選 2／3。改公開品牌／倉庫名前先記錄建議、經 Kenny 批准，不擅自改。
+已採用：中文名「合書工坊」為主品牌（香港用字、易記、與功能貼合），英文名定為 BookForge Studio by LightSalt。正式查核未完成前不宣稱名稱可用；改公開品牌／倉庫名前先記錄建議、經 Kenny 批准，不擅自改。
 
 ## 重要發現：同名產品已存在（2026-12-19 網上查核）
 

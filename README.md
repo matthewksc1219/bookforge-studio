@@ -1,4 +1,4 @@
-# 合書工坊 BookForge Studio
+# 合書工坊 BookForge Studio by LightSalt
 
 多來源文件／圖片合併 → 章節編排 → 書籍排版 → PDF／EPUB／HTML／Markdown／DOCX 輸出。OCR 必備、本機優先、一般／進階雙模式、繁體／簡體／英文三語。適合教師、教會同工、長者回憶錄、家庭文集、自出版新手至專業編輯。
 
@@ -39,7 +39,7 @@
 
 - 首次開啟需要網絡載入函式庫／OCR 語言包，不標示 100% 離線；瀏覽器儲存有容量上限，大書稿請分段備份。
 - OCR 與 AI 結果可能有錯，重要內容人工校對；AI 費用自付，免費額度申請前查官網。
-- 名稱「BookForge Studio」已有同名同類產品，商標／域名正式查核未完成，公開前須處理（[docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)）。
+- 英文名「BookForge Studio by LightSalt」中嘅「BookForge Studio」已有同名同類產品，商標／域名正式查核未完成，公開前須處理（[docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)）。
 - 未驗事項：真機版面與朗讀質素、真 AI Key 連線、印刷廠 PDF 驗收。
 
 ## 文件

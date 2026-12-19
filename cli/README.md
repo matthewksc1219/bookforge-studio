@@ -1,4 +1,4 @@
-# 合書工坊 BookForge Studio — CLI
+# 合書工坊 BookForge Studio by LightSalt — CLI
 
 版本 Version: 1.0.0 · Python 3.9+（標準庫為主，零必裝依賴）
 

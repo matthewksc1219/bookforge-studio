@@ -1,9 +1,9 @@
-/* BookForge Studio i18n — zh-Hant (HK) / zh-Hans / en, identical key sets. UMD. */
+/* 合書工坊 BookForge Studio by LightSalt i18n — zh-Hant (HK) / zh-Hans / en, identical key sets. UMD. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.BookForgeI18N=factory();})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 var STRINGS={
  "zh-Hant": {
-  "appTitle": "合書工坊",
+  "appTitle": "合書工坊 BookForge Studio by LightSalt",
   "appSubtitle": "將檔案、圖片同掃描合併排版成書",
   "tagline": "唔使識排版，三步成書",
   "modeGeneral": "一般模式",
@@ -202,7 +202,7 @@ var STRINGS={
   "sampleAuthor": "合書工坊範例"
  },
  "zh-Hans": {
-  "appTitle": "合书工坊",
+  "appTitle": "合书工坊 BookForge Studio by LightSalt",
   "appSubtitle": "将文件、图片与扫描合并排版成书",
   "tagline": "不用懂排版，三步成书",
   "modeGeneral": "一般模式",
@@ -401,7 +401,7 @@ var STRINGS={
   "sampleAuthor": "合书工坊范例"
  },
  "en": {
-  "appTitle": "BookForge Studio",
+  "appTitle": "BookForge Studio by LightSalt （合書工坊）",
   "appSubtitle": "Merge files, images and scans into a book",
   "tagline": "No layout skills needed — a book in three steps",
   "modeGeneral": "Simple mode",

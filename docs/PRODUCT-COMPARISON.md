@@ -105,9 +105,9 @@
 | 缺口（對照競品） | 批次 |
 |---|---|
 | 印刷級 PDF/X、CMYK、出血預檢（InDesign／Scribus／Blurb） | 第二批：預檢報告先行，PDF/X 後評估 |
-| 樣式／範本數量與品質（Vellum／Book Creator 900+） | 第一批：核心範本＋封面範本；第二批擴充 |
+| 樣式／範本數量與品質（Vellum／Book Creator 900+） | 第一批已做（v1.2.0：5 個三語核心書籍範本＋章節骨架＋建議設定，套用唔刪內容）；第二批擴充範本數量／封面樣式 |
 | 即時多人協作（Book Creator／Reedsy） | 第三批評估（涉後端與私隱取捨） |
-| 商店別 EPUB 與無障礙元數據（Vellum） | 第一批：EPUB 3＋元數據；第二批商店預設 |
+| 商店別 EPUB 與無障礙元數據（Vellum） | 第一批已做（v1.2.0：EPUB 3 元數據 dc:description／publisher／subject／date、ISBN 校驗編號、誠實 schema 無障礙 meta，唔宣稱 conformance）；第二批商店預設 |
 | 朗讀逐字高亮（Book Creator） | 第二批（Web Speech 限制要誠實標示） |
 | 印刷訂購整合（Blurb） | 不做綁定；只出印刷檔＋規格檢查 |
 | 真離線（首次需網絡載入函式庫／OCR 語言包） | 第一批：快取後離線；文案不標 100% 離線 |

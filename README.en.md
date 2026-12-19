@@ -9,6 +9,7 @@ Merge multi-source documents and images → organise chapters → typeset a book
 - **Merge**: add PDF, DOCX, TXT, Markdown, HTML and images into one manuscript; drag to reorder.
 - **Chapters**: add / rename / reorder / merge chapters; cover, table of contents and page numbers generated automatically.
 - **Typesetting**: trim size, margins, fonts, font size, line spacing, chapter styles; print preview.
+- **Template start**: 5 trilingual book templates (large-print elder memoir, family album, church booklet, school workbook, novel); applying one only appends a chapter skeleton and never deletes your content. EPUB export writes description / publisher / ISBN (check-digit validated) / subjects plus honest accessibility metadata.
 - **OCR**: Tesseract.js recognises Traditional / Simplified Chinese and English on-device; edit and proofread results segment by segment.
 - **Export**: PDF, EPUB, HTML, Markdown, DOCX.
 - **AI Agents (optional, up to 5 keys)**: OCR correction, proofreading, summaries / contents, translation, layout advice. Free-first (no card preferred), local agents (Ollama / LM Studio / Jan / GPT4All / LocalAI / llama.cpp) for privacy; core local features work without any key. See [docs/AI-AGENTS.md](docs/AI-AGENTS.md).

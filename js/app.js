@@ -12,6 +12,7 @@
   var project = loadJson('bf_project', null) || Core.defaultProject();
   if (!project.chapters || !project.meta || !project.settings) project = Core.defaultProject();
   project.settings = Object.assign(Core.defaultSettings(), project.settings);
+  project.meta = Object.assign(Core.defaultProject().meta, project.meta);
   var selected = project.chapters.length ? 0 : -1;
   var undoStack = Core.createUndoStack(50);
   var lastPdf = null; // {data:Uint8Array, name, numPages} in memory only
@@ -52,6 +53,16 @@
     });
     $('langSelect').value = prefs.lang;
     $('ageSelect').value = prefs.age;
+    renderTemplateOptions();
+  }
+  function renderTemplateOptions() {
+    var sel = $('bookTemplate'); if (!sel) return;
+    var keep = sel.value;
+    sel.innerHTML = Core.BOOK_TEMPLATES.map(function (tpl) {
+      return '<option value="' + tpl.id + '">' +
+        esc(tpl.name[prefs.lang] || tpl.name['zh-Hant']) + '</option>';
+    }).join('');
+    if (keep) sel.value = keep;
   }
   function applyPrefs() {
     var b = document.body;
@@ -150,6 +161,10 @@
     $('metaTitle').value = project.meta.title || '';
     $('metaAuthor').value = project.meta.author || '';
     $('metaSubtitle').value = project.meta.subtitle || '';
+    $('metaDescription').value = project.meta.description || '';
+    $('metaPublisher').value = project.meta.publisher || '';
+    $('metaIsbn').value = project.meta.isbn || '';
+    $('metaSubjects').value = project.meta.subjects || '';
     $('coverTemplate').value = project.settings.coverTemplate || 'classic';
     var s = project.settings;
     $('pageSize').value = s.pageSize; $('customW').value = s.customWidthMm;
@@ -212,7 +227,8 @@
       noChapterTitle: 'warnNoChapterTitle', emptyChapter: 'warnEmptyChapter',
       largeImage: 'warnLargeImage', missingImage: 'warnMissingImage',
       noAuthor: 'warnNoAuthor', noToc: 'warnNoToc',
-      duplicateChapterTitle: 'warnDuplicateChapterTitle', noContent: 'warnNoContent'
+      duplicateChapterTitle: 'warnDuplicateChapterTitle', noContent: 'warnNoContent',
+      imageNoAlt: 'warnImageNoAlt', invalidIsbn: 'warnInvalidIsbn'
     };
     if (!pf.issues.length) {
       ul.innerHTML = '<li>✓ ' + esc(t('preflightOk')) + '</li>';
@@ -378,8 +394,9 @@
   function loadSample() {
     pushUndo();
     project = Core.defaultProject();
-    project.meta = { title: t('sampleTitle'), author: t('sampleAuthor'),
-      subtitle: '一個關於守候與回家的故事', coverImageDataUrl: '', language: prefs.lang };
+    project.meta = Object.assign(Core.defaultProject().meta, {
+      title: t('sampleTitle'), author: t('sampleAuthor'),
+      subtitle: '一個關於守候與回家的故事', language: prefs.lang });
     project.chapters = [
       Core.createChapter({ title: '第一章　海邊的燈', content:
         '小島的燈塔已經亮了一百年。\n\n每晚六點，阿婆都會爬上石階，親手點亮那盞大燈。她說，燈不是給自己看的，是給還在海上的人看的。\n\n小文問：「如果沒有船經過呢？」阿婆笑著說：「那就給星星看，星星也會迷路。」' }),
@@ -659,6 +676,18 @@
     dz.addEventListener('drop', function (e) { importFiles(e.dataTransfer.files); });
     $('fileInput').addEventListener('change', function () { importFiles(this.files); this.value = ''; });
     $('sampleBook').addEventListener('click', loadSample);
+    $('applyTemplate').addEventListener('click', function () {
+      var id = $('bookTemplate').value;
+      var tpl = Core.BOOK_TEMPLATES.find(function (x) { return x.id === id; });
+      if (!tpl) return;
+      if (project.chapters.length && !window.confirm(t('confirmApplyTemplate'))) return;
+      pushUndo();
+      var firstNew = project.chapters.length;
+      project = Core.applyBookTemplate(project, id, prefs.lang);
+      selected = Math.min(firstNew, project.chapters.length - 1);
+      syncSettingsInputs(); renderAll(); saveProject();
+      status(t('msgTemplateApplied') + ': ' + (tpl.name[prefs.lang] || tpl.name['zh-Hant']));
+    });
     $('clearProject').addEventListener('click', function () {
       if (!window.confirm(t('confirmClear'))) return;
       pushUndo(); project = Core.defaultProject(); selected = -1;
@@ -727,7 +756,9 @@
       if (window.speechSynthesis) window.speechSynthesis.cancel();
     });
 
-    [['metaTitle', 'title'], ['metaAuthor', 'author'], ['metaSubtitle', 'subtitle']].forEach(function (pair) {
+    [['metaTitle', 'title'], ['metaAuthor', 'author'], ['metaSubtitle', 'subtitle'],
+     ['metaDescription', 'description'], ['metaPublisher', 'publisher'],
+     ['metaIsbn', 'isbn'], ['metaSubjects', 'subjects']].forEach(function (pair) {
       $(pair[0]).addEventListener('input', function () {
         project.meta[pair[1]] = this.value; schedulePreview(); saveProject();
       });
@@ -830,7 +861,7 @@
       renderPreflight();
       if (gate.blocked) { status(t('exportBlocked'), true); return false; }
       if (gate.needsConfirm && !window.confirm(t('exportConfirm') + '\n' +
-        gate.warnings.map(function (w) { return '⚠ ' + t({noTitle:'warnNoTitle',noChapterTitle:'warnNoChapterTitle',emptyChapter:'warnEmptyChapter',largeImage:'warnLargeImage',noToc:'warnNoToc',duplicateChapterTitle:'warnDuplicateChapterTitle'}[w.code] || w.code); }).join('\n'))) return false;
+        gate.warnings.map(function (w) { return '⚠ ' + t({noTitle:'warnNoTitle',noChapterTitle:'warnNoChapterTitle',emptyChapter:'warnEmptyChapter',largeImage:'warnLargeImage',noToc:'warnNoToc',duplicateChapterTitle:'warnDuplicateChapterTitle',imageNoAlt:'warnImageNoAlt',invalidIsbn:'warnInvalidIsbn'}[w.code] || w.code); }).join('\n'))) return false;
       return true;
     }
     $('expPdf').addEventListener('click', function () {
@@ -871,6 +902,7 @@
         pushUndo();
         project = Core.stripKeys(data);
         project.settings = Object.assign(Core.defaultSettings(), project.settings || {});
+        project.meta = Object.assign(Core.defaultProject().meta, project.meta || {});
         project.chapters = project.chapters.map(function (c) { return Core.createChapter(c); });
         selected = project.chapters.length ? 0 : -1;
         syncSettingsInputs(); renderAll(); saveProject(); status(t('msgDone'));

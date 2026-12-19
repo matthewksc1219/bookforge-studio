@@ -1,5 +1,13 @@
 # 更新紀錄 Changelog
 
+## v1.2.0 — 2026-12-19（核心範本＋EPUB 元數據／無障礙）
+
+- 書籍範本起步（產品比較缺口第一批）：新增 5 個原創範本——長者回憶錄（大字 14pt／寬行距）、家庭相冊文集、教會小冊子、學校教材／練習冊、小說／故事集；每範本含三語章節骨架（標題＋引導提示）同建議版面設定。套用只會將骨架加到現有章節後面、唔刪用戶內容，已有章節時先確認，可復原；一般模式 import 卡直接揀、即時跟介面語言。
+- EPUB 3 元數據：封面卡新增「書籍資料」摺疊區（簡介／出版者／ISBN／主題），寫入 dc:description、dc:publisher、dc:subject（逐個）同 dc:date；ISBN 經 ISBN-10／13 校驗數字驗證，正確先用作 urn:isbn: 編號，唔正確改用自動編號並喺預檢提醒。HTML 匯出同步加 meta description／author。
+- EPUB 無障礙元數據（只講真話）：按實際內容寫 schema:accessMode（textual／visual）、accessibilityFeature（tableOfContents／readingOrder）；只有全部圖片章都有圖說（替代文字）先宣稱 accessModeSufficient textual，唔宣稱任何 conformance。
+- 預檢新增警告：圖片章未有圖說（替代文字）、ISBN 校驗唔通過；三語齊全。
+- 名稱不變，商標／域名正式查核仍未完成；未驗：真機版面、EPUB 閱讀器實測、真 AI Key。
+
 ## v1.1.0 — 2026-12-19（無障礙／可靠性補強）
 
 - 匯出前檢查清單加強：新增警告「目錄已關閉（多章）」「章節標題重複」「未填作者」，全部章節皆空列為錯誤；匯出（PDF／EPUB／DOCX／HTML／Markdown）遇錯誤會停止並提示修正、遇警告先彈確認清單先輸出，項目 JSON 備份不受影響。

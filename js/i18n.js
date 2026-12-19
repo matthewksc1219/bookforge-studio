@@ -208,7 +208,20 @@ var STRINGS={
   "keyboardHint": "可用鍵盤 Tab 移動、Enter 確認；章節可用上移／下移掣排序",
   "dragHint": "拖放章節可以排序",
   "sampleTitle": "小島燈塔",
-  "sampleAuthor": "合書工坊範例"
+  "sampleAuthor": "合書工坊範例",
+  "bookTemplate": "書籍範本起步",
+  "bookTemplateHint": "揀一個範本，章節骨架會加到現有章節後面，唔會刪走你嘅內容；之後隨意改名、刪減。",
+  "applyTemplate": "套用範本",
+  "confirmApplyTemplate": "你已經有章節，範本骨架會加到後面（唔會刪走現有內容），確定套用？",
+  "msgTemplateApplied": "已套用範本",
+  "bookMeta": "書籍資料（EPUB 元數據）",
+  "metaDescription": "簡介",
+  "metaPublisher": "出版者",
+  "metaIsbn": "ISBN（如有）",
+  "metaSubjects": "主題（用逗號分隔）",
+  "metaHint": "呢啲資料會寫入 EPUB；ISBN 校驗正確先會用作電子書編號，唔啱會喺預檢提醒。",
+  "warnImageNoAlt": "有圖片章節未有圖說（替代文字），螢幕閱讀器讀唔到張圖",
+  "warnInvalidIsbn": "ISBN 校驗唔通過，請檢查數字（電子書會改用自動編號）"
  },
  "zh-Hans": {
   "appTitle": "合书工坊 BookForge Studio by LightSalt",
@@ -416,7 +429,20 @@ var STRINGS={
   "keyboardHint": "可用键盘 Tab 移动、Enter 确认；章节可用上移／下移按钮排序",
   "dragHint": "拖放章节可以排序",
   "sampleTitle": "小岛灯塔",
-  "sampleAuthor": "合书工坊范例"
+  "sampleAuthor": "合书工坊范例",
+  "bookTemplate": "书籍范本起步",
+  "bookTemplateHint": "选一个范本，章节骨架会加到现有章节后面，不会删走你的内容；之后随意改名、删减。",
+  "applyTemplate": "套用范本",
+  "confirmApplyTemplate": "你已经有章节，范本骨架会加到后面（不会删走现有内容），确定套用？",
+  "msgTemplateApplied": "已套用范本",
+  "bookMeta": "书籍资料（EPUB 元数据）",
+  "metaDescription": "简介",
+  "metaPublisher": "出版者",
+  "metaIsbn": "ISBN（如有）",
+  "metaSubjects": "主题（用逗号分隔）",
+  "metaHint": "这些资料会写入 EPUB；ISBN 校验正确才会用作电子书编号，不对会在预检提醒。",
+  "warnImageNoAlt": "有图片章节未有图说（替代文字），屏幕阅读器读不到这张图",
+  "warnInvalidIsbn": "ISBN 校验不通过，请检查数字（电子书会改用自动编号）"
  },
  "en": {
   "appTitle": "BookForge Studio by LightSalt （合書工坊）",
@@ -624,7 +650,20 @@ var STRINGS={
   "keyboardHint": "Keyboard: Tab to move, Enter to confirm; use up/down buttons to reorder",
   "dragHint": "Drag chapters to reorder",
   "sampleTitle": "The Island Lighthouse",
-  "sampleAuthor": "BookForge sample"
+  "sampleAuthor": "BookForge sample",
+  "bookTemplate": "Start from a book template",
+  "bookTemplateHint": "Pick a template and its chapter skeleton is added after your existing chapters — nothing of yours is deleted. Rename or remove chapters freely afterwards.",
+  "applyTemplate": "Apply template",
+  "confirmApplyTemplate": "You already have chapters. The template skeleton will be added after them (nothing existing is deleted). Apply it?",
+  "msgTemplateApplied": "Template applied",
+  "bookMeta": "Book details (EPUB metadata)",
+  "metaDescription": "Description",
+  "metaPublisher": "Publisher",
+  "metaIsbn": "ISBN (if any)",
+  "metaSubjects": "Subjects (comma-separated)",
+  "metaHint": "These details are written into the EPUB. A valid ISBN becomes the e-book identifier; an invalid one is flagged in the pre-export check.",
+  "warnImageNoAlt": "An image chapter has no caption (alt text) — screen readers cannot describe it",
+  "warnInvalidIsbn": "ISBN check digit failed — please verify the number (the e-book will use an automatic identifier)"
  }
 };
 function t(lang,key){var table=STRINGS[lang]||STRINGS['zh-Hant'];return table[key]||STRINGS['zh-Hant'][key]||key;}

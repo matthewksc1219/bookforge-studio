@@ -12,12 +12,12 @@
 
 ### 2. 加入素材（第一步）
 1. 按「加入素材」，揀 PDF、DOCX、TXT、Markdown、HTML 或圖片（可多選、拖放）。
-2. 每份素材成為一章或併入現有章節；圖片可加說明文字。
+2. 每份素材成為一章或併入現有章節；圖片可加說明文字。未有內容亦可先揀「書籍範本起步」（長者回憶錄／家庭相冊／教會小冊子／學校練習冊／小說），章節骨架會加到現有章節後面，唔會刪走你嘅內容。
 3. 掃描圖／相片按「OCR 辨識」，揀語言（繁體／簡體／英文），等辨識完成後逐段檢查修正。OCR 可能有錯，重要內容人工校對。
 
 ### 3. 編排章節（第二步）
 1. 拖放章節排序；改章節名、合併或拆分章節。
-2. 填書名、作者、封面（揀範本或上載圖片）；目錄與頁碼自動生成。
+2. 填書名、作者、封面（揀範本或上載圖片）；目錄與頁碼自動生成。封面卡入面「書籍資料」可填簡介、出版者、ISBN 同主題，會寫入 EPUB（ISBN 校驗正確先用作編號）；圖片章記得填圖說，方便螢幕閱讀器。
 3. 進階模式可調版面尺寸、邊距、字體、字級、行距、章節樣式，並預覽印刷版面。
 
 ### 4. 匯出書本（第三步）
@@ -56,12 +56,12 @@
 
 ### 2. 加入素材（第一步）
 1. 按「加入素材」，选 PDF、DOCX、TXT、Markdown、HTML 或图片（可多选、拖放）。
-2. 每份素材成为一章或并入现有章节；图片可加说明文字。
+2. 每份素材成为一章或并入现有章节；图片可加说明文字。未有内容也可先选「书籍范本起步」（长者回忆录／家庭相册／教会小册子／学校练习册／小说），章节骨架会加到现有章节后面，不会删走你的内容。
 3. 扫描图／照片按「OCR 识别」，选语言（繁体／简体／英文），等识别完成后逐段检查修正。OCR 可能有错，重要内容人工校对。
 
 ### 3. 编排章节（第二步）
 1. 拖放章节排序；改章节名、合并或拆分章节。
-2. 填书名、作者、封面（选范本或上传图片）；目录与页码自动生成。
+2. 填书名、作者、封面（选范本或上传图片）；目录与页码自动生成。封面卡里面「书籍资料」可填简介、出版者、ISBN 和主题，会写入 EPUB（ISBN 校验正确才用作编号）；图片章记得填图说，方便屏幕阅读器。
 3. 进阶模式可调版面尺寸、边距、字体、字号、行距、章节样式，并预览印刷版面。
 
 ### 4. 导出书本（第三步）
@@ -100,12 +100,12 @@
 
 ### 2. Add material (Step 1)
 1. Tap "Add material" and pick PDF, DOCX, TXT, Markdown, HTML or images (multi-select and drag-and-drop supported).
-2. Each item becomes a chapter or joins an existing chapter; images can carry captions.
+2. Each item becomes a chapter or joins an existing chapter; images can carry captions. With nothing yet, start from a book template (elder memoir / family album / church booklet / school workbook / novel) — its skeleton is appended after your chapters and never deletes your content.
 3. For scans / photos, tap "OCR", choose the language (Traditional / Simplified Chinese / English), then review and fix the result segment by segment. OCR can be wrong; proofread important content.
 
 ### 3. Organise chapters (Step 2)
 1. Drag chapters to reorder; rename, merge or split chapters.
-2. Enter title, author and cover (template or uploaded image); contents and page numbers are generated automatically.
+2. Enter title, author and cover (template or uploaded image); contents and page numbers are generated automatically. Under "Book details" on the cover card you can add description, publisher, ISBN and subjects for the EPUB (a valid ISBN becomes its identifier); give image chapters captions so screen readers can describe them.
 3. In Advanced mode, adjust trim size, margins, fonts, font size, line spacing and chapter styles, and preview the print layout.
 
 ### 4. Export the book (Step 3)

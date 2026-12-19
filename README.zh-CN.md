@@ -9,6 +9,7 @@
 - **合并**：PDF、DOCX、TXT、Markdown、HTML、图片加入同一书稿；拖放排序。
 - **章节编排**：新增／改名／排序／合并章节，封面、目录、页码自动生成。
 - **排版**：版面尺寸、边距、字体、字号、行距、章节样式；印刷预览。
+- **范本起步**：5 个三语书籍范本（长者回忆录大字、家庭相册、教会小册子、学校练习册、小说），套用只加章节骨架、不删现有内容；EPUB 写入简介／出版者／ISBN（校验后）／主题与诚实无障碍元数据。
 - **OCR**：Tesseract.js 本机识别繁体／简体／英文，结果逐段编辑校对。
 - **导出**：PDF、EPUB、HTML、Markdown、DOCX。
 - **AI Agent（可选，≤5 个 Key）**：OCR 校正、校对润饰、摘要／目录、翻译、排版建议。免费优先（不绑卡）、本地 Agent（Ollama／LM Studio／Jan／GPT4All／LocalAI／llama.cpp）隐私优先；无 Key 本机功能照常。见 [docs/AI-AGENTS.md](docs/AI-AGENTS.md)。

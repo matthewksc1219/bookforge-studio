@@ -233,10 +233,114 @@ test('validateFileSize thresholds', () => {
 });
 test('defaultProject/defaultSettings shape', () => {
   const p = core.defaultProject();
-  assert.strictEqual(p.version, '1.1.0');
+  assert.strictEqual(p.version, '1.2.0');
   assert.deepStrictEqual(p.chapters, []);
   assert.strictEqual(p.settings.pageSize, 'A5');
   assert.strictEqual(p.meta.language, 'zh-Hant');
+  assert.deepStrictEqual([p.meta.description, p.meta.publisher, p.meta.isbn, p.meta.subjects], ['', '', '', '']);
+});
+
+
+/* ---- v1.2 book templates ---- */
+test('BOOK_TEMPLATES: five templates, trilingual names, skeleton + settings', () => {
+  assert.deepStrictEqual(core.BOOK_TEMPLATES.map(t => t.id),
+    ['elder-memoir', 'family-album', 'church-booklet', 'school-workbook', 'novel']);
+  for (const tpl of core.BOOK_TEMPLATES) {
+    for (const lang of ['zh-Hant', 'zh-Hans', 'en']) {
+      assert.ok(tpl.name[lang], tpl.id + ' name ' + lang);
+      assert.ok(tpl.chapters.length >= 5);
+      for (const c of tpl.chapters) {
+        assert.ok(c.title[lang] && c.prompt[lang], tpl.id + ' chapter ' + lang);
+      }
+    }
+    assert.ok(tpl.settings.pageSize && tpl.settings.coverTemplate);
+  }
+  const elder = core.BOOK_TEMPLATES[0];
+  assert.ok(elder.settings.fontSizePt >= 14 && elder.settings.lineHeight >= 1.8); // large print
+});
+test('applyBookTemplate appends skeleton, keeps meta/chapters, merges settings, pure', () => {
+  const before = project([ch('我的章', '原有內容')], { title: '保留書名' }, { fontSizePt: 11, marginMm: 18 });
+  const out = core.applyBookTemplate(before, 'elder-memoir', 'zh-Hant');
+  assert.strictEqual(before.chapters.length, 1); // original untouched
+  assert.strictEqual(out.meta.title, '保留書名');
+  assert.strictEqual(out.chapters[0].title, '我的章');
+  assert.strictEqual(out.chapters[0].content, '原有內容');
+  assert.strictEqual(out.chapters.length, 1 + 6);
+  assert.strictEqual(out.chapters[1].title, '我的根');
+  assert.ok(out.chapters[1].content.length > 5); // guiding prompt as starting content
+  assert.strictEqual(out.settings.fontSizePt, 14);
+  assert.strictEqual(out.settings.pageSize, 'B5');
+});
+test('applyBookTemplate localises skeleton (en / zh-Hans), unknown id returns clone', () => {
+  const en = core.applyBookTemplate(project([]), 'novel', 'en');
+  assert.strictEqual(en.chapters[0].title, 'Prologue');
+  const hans = core.applyBookTemplate(project([]), 'church-booklet', 'zh-Hans');
+  assert.strictEqual(hans.chapters[0].title, '欢迎词');
+  const orig = project([ch('一', '內容')]);
+  const same = core.applyBookTemplate(orig, 'no-such-template', 'en');
+  assert.deepStrictEqual(same.chapters.map(c => c.title), ['一']);
+  assert.notStrictEqual(same, orig);
+});
+
+/* ---- v1.2 ISBN + EPUB metadata / accessibility ---- */
+test('isValidIsbn: ISBN-13 and ISBN-10 (incl. X) check digits', () => {
+  assert.strictEqual(core.isValidIsbn('978-0-13-468599-1'), true);
+  assert.strictEqual(core.isValidIsbn('9780134685991'), true);
+  assert.strictEqual(core.isValidIsbn('0-306-40615-2'), true);
+  assert.strictEqual(core.isValidIsbn('0-8044-2957-X'), true);
+  assert.strictEqual(core.isValidIsbn('978-0-13-468599-2'), false); // bad check digit
+  assert.strictEqual(core.isValidIsbn('0-306-40615-3'), false);
+  assert.strictEqual(core.isValidIsbn('12345'), false);
+  assert.strictEqual(core.isValidIsbn(''), false);
+  assert.strictEqual(core.isValidIsbn(null), false);
+});
+test('epubFiles metadata: description/publisher/subjects/date + ISBN identifier', () => {
+  const p = project([ch('一', '內容')], {
+    description: '一本回憶錄', publisher: '光鹽出版',
+    isbn: '978-0-13-468599-1', subjects: '歷史, 香港、回憶錄', date: '2026'
+  });
+  const opf = core.epubFiles(p)['OEBPS/content.opf'];
+  assert.ok(opf.includes('<dc:identifier id="bookid">urn:isbn:9780134685991</dc:identifier>'));
+  assert.ok(opf.includes('<dc:description>一本回憶錄</dc:description>'));
+  assert.ok(opf.includes('<dc:publisher>光鹽出版</dc:publisher>'));
+  assert.strictEqual((opf.match(/<dc:subject>/g) || []).length, 3);
+  assert.ok(opf.includes('<dc:subject>香港</dc:subject>'));
+  assert.ok(opf.includes('<dc:date>2026</dc:date>'));
+});
+test('epubFiles: invalid ISBN falls back to uuid; date defaults to current year', () => {
+  const opf = core.epubFiles(project([ch('一', '內容')], { isbn: '978-0-13-468599-2' }))['OEBPS/content.opf'];
+  assert.ok(opf.includes('urn:uuid:') && !opf.includes('urn:isbn:'));
+  assert.ok(opf.includes('<dc:date>' + new Date().getFullYear() + '</dc:date>'));
+  assert.ok(!opf.includes('<dc:description>')); // empty fields omitted, not faked
+});
+test('epubFiles accessibility metadata is truthful (caption gates sufficient)', () => {
+  const img = cap => core.createChapter({ title: '圖', type: 'image', caption: cap, imageDataUrl: PNG_DATA_URL });
+  const captioned = core.epubFiles(project([ch('一', '內容'), img('圖說')]))['OEBPS/content.opf'];
+  assert.ok(captioned.includes('<meta property="schema:accessMode">textual</meta>'));
+  assert.ok(captioned.includes('<meta property="schema:accessMode">visual</meta>'));
+  assert.ok(captioned.includes('<meta property="schema:accessModeSufficient">textual</meta>'));
+  assert.ok(captioned.includes('>tableOfContents</meta>') && captioned.includes('>readingOrder</meta>'));
+  const noCap = core.epubFiles(project([ch('一', '內容'), img('')]))['OEBPS/content.opf'];
+  assert.ok(!noCap.includes('accessModeSufficient')); // image without alt: no textual claim
+  assert.ok(!captioned.includes('conformsTo') && !noCap.includes('conformsTo')); // no conformance claim
+  const textOnly = core.epubFiles(project([ch('一', '內容')]))['OEBPS/content.opf'];
+  assert.ok(textOnly.includes('accessModeSufficient') && !textOnly.includes('>visual</meta>'));
+});
+test('toHTML head carries meta description/author, escaped', () => {
+  const html = core.toHTML(project([ch('一', '內容')], { description: '簡介 "引號"', author: '作者甲' }));
+  assert.ok(html.includes('<meta name="description" content="簡介 &quot;引號&quot;">'));
+  assert.ok(html.includes('<meta name="author" content="作者甲">'));
+});
+test('preflight v1.2: imageNoAlt and invalidIsbn warnings', () => {
+  const img = core.createChapter({ title: '圖', type: 'image', imageDataUrl: PNG_DATA_URL });
+  const r = core.preflight(project([ch('一', '內容'), img], { isbn: '978-0-13-468599-2' }));
+  assert.ok(r.issues.some(i => i.code === 'imageNoAlt' && i.level === 'warn' && i.index === 1));
+  assert.ok(r.issues.some(i => i.code === 'invalidIsbn' && i.level === 'warn'));
+  assert.strictEqual(r.ok, true); // warnings, not errors
+  const clean = core.preflight(project(
+    [ch('一', '內容'), core.createChapter({ title: '圖', type: 'image', caption: '圖說', imageDataUrl: PNG_DATA_URL })],
+    { isbn: '978-0-13-468599-1' }));
+  assert.ok(!clean.issues.some(i => i.code === 'imageNoAlt' || i.code === 'invalidIsbn'));
 });
 
 console.log(`\ncore tests: ${passed} passed, ${failed} failed`);

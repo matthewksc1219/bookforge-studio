@@ -71,6 +71,12 @@
         <label><span data-i18n="pdfRotate"></span>
           <select id="pdfRotate"><option>0</option><option>90</option><option>180</option><option>270</option></select></label>
       </div>
+      <div class="template-row">
+        <label><span data-i18n="bookTemplate"></span>
+          <select id="bookTemplate" aria-label="Book template"></select></label>
+        <button id="applyTemplate" type="button" class="primary big" data-i18n="applyTemplate"></button>
+      </div>
+      <p class="hint" data-i18n="bookTemplateHint"></p>
       <div class="row">
         <button id="sampleBook" type="button" data-i18n="sampleBook"></button>
         <button id="clearProject" type="button" class="danger" data-i18n="clearProject"></button>
@@ -151,6 +157,14 @@
           <option value="forest" data-i18n="tplForest"></option>
           <option value="sunset" data-i18n="tplSunset"></option>
         </select></label>
+      <details class="meta-details">
+        <summary data-i18n="bookMeta"></summary>
+        <label><span data-i18n="metaDescription"></span><textarea id="metaDescription" rows="2"></textarea></label>
+        <label><span data-i18n="metaPublisher"></span><input id="metaPublisher" type="text"></label>
+        <label><span data-i18n="metaIsbn"></span><input id="metaIsbn" type="text" inputmode="text" autocomplete="off" placeholder="978-…"></label>
+        <label><span data-i18n="metaSubjects"></span><input id="metaSubjects" type="text"></label>
+        <p class="hint" data-i18n="metaHint"></p>
+      </details>
     </details>
 
     <details class="card advanced-only" open>
@@ -272,7 +286,7 @@
   </div>
 </main>
 
-<footer><p>合書工坊 BookForge Studio by LightSalt v1.1.0 · <span data-i18n="localOnly"></span></p></footer>
+<footer><p>合書工坊 BookForge Studio by LightSalt v1.2.0 · <span data-i18n="localOnly"></span></p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>

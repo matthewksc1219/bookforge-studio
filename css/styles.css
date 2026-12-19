@@ -65,6 +65,13 @@ details.card summary{font-size:1.25em;font-weight:700;cursor:pointer;padding:4px
 .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .row.wrap button{flex:1 1 auto}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.template-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:18px}
+.template-row label{flex:1 1 190px;margin:0}
+.template-row select{width:100%;min-height:52px}
+.template-row button{flex:1 1 150px}
+.meta-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.meta-details summary{font-weight:700;cursor:pointer;padding:6px 0}
+.meta-details input{width:100%}
 .chapter-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .chapter-list li{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);
   border-radius:12px;background:#fff;cursor:grab;min-width:0}

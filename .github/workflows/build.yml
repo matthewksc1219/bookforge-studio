@@ -1,0 +1,70 @@
+name: BookForge Studio CI
+
+"on":
+  push:
+  workflow_dispatch:
+  # 打 v* tag 亦觸發打包（tag push 本身已屬 push 事件，下面 package job 以 ref 判斷）
+  # v* tags also trigger packaging (a tag push is a push event; the package job checks the ref)
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Node + Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Node core tests
+        run: node tests/test_core.js
+      - name: Node i18n tests
+        run: node tests/test_i18n.js
+      - name: Python CLI tests
+        run: python -m unittest tests.test_cli -v
+
+  package:
+    name: Package Web + CLI zips
+    needs: test
+    # 只在手動觸發或 v* tag 時打包；一般 push 只跑測試
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zips
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist staging-web staging-cli
+          # WebApp：只收存在的檔案（容錯，唔假設每個檔案都喺度）
+          for f in index.html manifest.webmanifest manifest.json sw.js favicon.ico; do
+            [ -e "$f" ] && cp "$f" staging-web/ || true
+          done
+          for d in css js assets icons images docs; do
+            [ -d "$d" ] && cp -r "$d" staging-web/ || true
+          done
+          for f in *.css *.js; do
+            [ -e "$f" ] && cp "$f" staging-web/ || true
+          done
+          # CLI：程式＋說明＋測試
+          cp -r cli staging-cli/
+          cp -r tests staging-cli/ || true
+          (cd staging-web && zip -r ../dist/BookForgeStudio-web.zip .)
+          (cd staging-cli && zip -r ../dist/BookForgeStudio-cli.zip .)
+          cd dist && sha256sum *.zip > SHA256SUMS.txt && ls -la
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bookforge-studio-${{ github.ref_name }}
+          path: |
+            dist/BookForgeStudio-web.zip
+            dist/BookForgeStudio-cli.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

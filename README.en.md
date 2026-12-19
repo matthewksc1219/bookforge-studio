@@ -2,6 +2,8 @@
 
 Merge multi-source documents and images → organise chapters → typeset a book → export PDF / EPUB / HTML / Markdown / DOCX. Built-in OCR, local-first, Simple / Advanced dual modes, Traditional Chinese / Simplified Chinese / English. For teachers, church workers, elder memoirs, family collections, and self-publishers from beginner to professional editor.
 
+Ad-free edition, free for everyone to use.
+
 [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [User Guide](docs/USER-GUIDE.md)
 
 ## Features
@@ -25,12 +27,12 @@ Merge multi-source documents and images → organise chapters → typeset a book
 ## Modes and accessibility
 
 - Simple mode: large text, large buttons, few steps for beginners and elders. Advanced mode: full professional controls.
-- Child mode with parent/teacher (picture-led, keys / ads / external links hidden), elder extra-large text with read-aloud, SEN low-stimulation / focus mode, high contrast, three font sizes, reduced motion, keyboard and screen-reader support.
+- Child mode with parent/teacher (picture-led, keys / external links hidden), elder extra-large text with read-aloud, SEN low-stimulation / focus mode, high contrast, three font sizes, reduced motion, keyboard and screen-reader support.
 
-## Privacy, ads and church mode
+## Privacy and ad-free edition
 
 - Files and AI keys stay on your device and are never uploaded to a backend; project exports strip keys automatically. See [docs/PRIVACY.md](docs/PRIVACY.md).
-- The free version reserves clearly-labelled, closable ad slots (auto-hidden in elder / SEN / focus modes); the paid version removes ads and adds advanced features (switch reserved, not yet charging). **Church mode never carries ads**, including the free version.
+- **Ad-free edition**: no ads, no ad slots, no paywall — open to everyone.
 
 ## CLI
 

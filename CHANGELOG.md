@@ -1,5 +1,9 @@
 # 更新紀錄 Changelog
 
+## v1.3.1 — 2026-12-19（冇廣告版）
+
+- 冇廣告版（Kenny 2026-12-19 22:59 定案）：移除廣告示範位、付費去廣告開關同只用嚟隱藏廣告嘅教會模式開關；唔賣廣告、冇付費牆，全部功能任何人都可以用。
+
 ## v1.3.0 — 2026-12-19（中英文全面改名）
 
 - 改名：原名「合書工坊 BookForge Studio by LightSalt」改為「匯冊匠 FolioBinder by LightSalt」（簡體「汇册匠 FolioBinder by LightSalt」、英文「FolioBinder by LightSalt」）。原因：原英文名已有同名同類產品，舊候選 BookSmith／BookBinder／Tomeforge 查核亦已有同類產品使用；Kenny 決定中英文一齊改並採用推薦名。

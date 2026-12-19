@@ -189,7 +189,7 @@ class TestHelpersAndHelp(unittest.TestCase):
         self.assertIn("汇册匠", proc.stdout)
         self.assertIn("FolioBinder", proc.stdout)
         proc = run_cli(["--version"])
-        self.assertIn("1.3.0", proc.stdout)
+        self.assertIn("1.3.1", proc.stdout)
 
 
 if __name__ == "__main__":

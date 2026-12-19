@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>匯冊匠 FolioBinder by LightSalt</title>
 <meta name="description" content="將 PDF、圖片、Word 同掃描合併排版成書，輸出 PDF／EPUB／DOCX。Merge files into a book.">
 <meta name="theme-color" content="#16283d">
@@ -10,6 +10,25 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="css/styles.css">
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip / 跳到內容</a>
@@ -98,11 +117,6 @@
         <span data-i18n="pagesEst"></span>: <strong id="totalPages">0</strong></p>
     </section>
 
-    <div id="adSlot" class="ad" role="complementary" aria-label="Advertisement demo">
-      <span data-i18n="adDemo"></span>
-      <button id="adClose" type="button" data-i18n="adClose"></button>
-      <small data-i18n="adHiddenNote"></small>
-    </div>
   </div>
 
   <!-- Centre: editor + preview -->
@@ -268,9 +282,6 @@
 
     <details class="card">
       <summary data-i18n="settings"></summary>
-      <label class="check"><input id="churchMode" type="checkbox"><span data-i18n="churchMode"></span></label>
-      <p class="hint" data-i18n="churchDesc"></p>
-      <label class="check"><input id="paidDemo" type="checkbox"><span data-i18n="paidDemo"></span></label>
       <label class="check"><input id="focusMode" type="checkbox"><span data-i18n="focusMode"></span></label>
       <label class="check"><input id="highContrast" type="checkbox"><span data-i18n="highContrast"></span></label>
       <label class="check"><input id="reduceMotion" type="checkbox"><span data-i18n="reduceMotion"></span></label>
@@ -286,7 +297,7 @@
   </div>
 </main>
 
-<footer><p>匯冊匠 FolioBinder by LightSalt v1.3.0 · <span data-i18n="localOnly"></span></p></footer>
+<footer><p>匯冊匠 FolioBinder by LightSalt v1.3.1 · <span data-i18n="localOnly"></span></p></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
@@ -299,7 +310,7 @@
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.3.0",REPO="matthewksc1219/bookforge-studio",REMOTE=1;
+var CUR="1.3.1",REPO="matthewksc1219/bookforge-studio",REMOTE=1;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

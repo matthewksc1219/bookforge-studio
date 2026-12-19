@@ -6,8 +6,8 @@
   var esc = Core.escapeHtml;
 
   var prefs = loadJson('bf_prefs', null) || {
-    mode: 'general', lang: 'zh-Hant', age: 'adult', church: false, paid: false,
-    focus: false, contrast: false, reduceMotion: false, fontScale: 'normal', adClosed: false
+    mode: 'general', lang: 'zh-Hant', age: 'adult',
+    focus: false, contrast: false, reduceMotion: false, fontScale: 'normal'
   };
   var project = loadJson('bf_project', null) || Core.defaultProject();
   if (!project.chapters || !project.meta || !project.settings) project = Core.defaultProject();
@@ -79,18 +79,10 @@
     $('modeGeneral').setAttribute('aria-pressed', prefs.mode === 'general');
     $('modeAdvanced').setAttribute('aria-pressed', prefs.mode === 'advanced');
     $('childNote').hidden = prefs.age !== 'child';
-    $('churchMode').checked = !!prefs.church;
-    $('paidDemo').checked = !!prefs.paid;
     $('focusMode').checked = !!prefs.focus;
     $('highContrast').checked = !!prefs.contrast;
     $('reduceMotion').checked = !!prefs.reduceMotion;
     $('fontScale').value = prefs.fontScale;
-    var showAd = Core.adVisible({
-      mode: prefs.age, age: prefs.age, church: prefs.church, paid: prefs.paid,
-      focus: prefs.focus || prefs.age === 'sen',
-      elder: prefs.age === 'elder', sen: prefs.age === 'sen'
-    }) && !prefs.adClosed;
-    $('adSlot').style.display = showAd ? '' : 'none';
     savePrefs();
   }
   function cdnStatus() {
@@ -654,11 +646,10 @@
       applyI18n(); applyPrefs(); renderProviders(); renderAiSlots(); renderAll(); cdnStatus(); saveProject();
     });
     $('ageSelect').addEventListener('change', function () { prefs.age = this.value; applyPrefs(); });
-    $('adClose').addEventListener('click', function () { prefs.adClosed = true; applyPrefs(); });
-    [['churchMode', 'church'], ['paidDemo', 'paid'], ['focusMode', 'focus'], ['highContrast', 'contrast'], ['reduceMotion', 'reduceMotion']]
+    [['focusMode', 'focus'], ['highContrast', 'contrast'], ['reduceMotion', 'reduceMotion']]
       .forEach(function (pair) {
         $(pair[0]).addEventListener('change', function () {
-          prefs[pair[1]] = this.checked; prefs.adClosed = false; applyPrefs();
+          prefs[pair[1]] = this.checked; applyPrefs();
         });
       });
     $('fontScale').addEventListener('change', function () { prefs.fontScale = this.value; applyPrefs(); });

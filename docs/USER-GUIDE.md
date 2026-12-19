@@ -32,10 +32,10 @@
 4. AI 建議逐項檢視先接受，唔會自動覆蓋原文。
 
 ### 6. 不同人士模式
-- 小朋友：家長／教師陪同，圖多字少，Key／廣告／外部連結隱藏。
+- 小朋友：家長／教師陪同，圖多字少，Key／外部連結隱藏。
 - 長者：特大字、超大掣、朗讀、選擇卡唔使打字。
 - SEN：低刺激配色、專注模式、減少動畫、可復原操作。
-- 教會模式：永不賣廣告。免費版廣告示範位可關閉，長者／SEN／專注模式自動隱藏。
+- 冇廣告版：唔賣廣告、冇廣告位、冇付費牆，任何人都可以用。
 
 ### 7. 私隱與備份
 - 檔案與 Key 只存裝置，唔上傳後端；共用裝置用完清除項目與 Key。
@@ -120,10 +120,10 @@
 4. Review AI suggestions item by item before accepting; originals are never overwritten automatically.
 
 ### 6. Accessibility modes
-- Children: parent/teacher accompanied, picture-led, keys / ads / external links hidden.
+- Children: parent/teacher accompanied, picture-led, keys / external links hidden.
 - Elders: extra-large text and buttons, read-aloud, tap-to-choose instead of typing.
 - SEN: low-stimulation colours, focus mode, reduced motion, undoable actions.
-- Church mode: never carries ads. Free-version ad slots are closable and auto-hidden in elder / SEN / focus modes.
+- Ad-free edition: no ads, no ad slots, no paywall — open to everyone.
 
 ### 7. Privacy and backups
 - Files and keys stay on your device and are never uploaded to a backend; clear projects and keys after using a shared device.

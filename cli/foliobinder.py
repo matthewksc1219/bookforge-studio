@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-匯冊匠 FolioBinder by LightSalt CLI v1.3.0
+匯冊匠 FolioBinder by LightSalt CLI v1.3.1
 繁體中文：批量合併 TXT／Markdown／HTML／圖片清單，輸出 HTML／Markdown／EPUB／項目 JSON。
 简体中文：批量合并 TXT／Markdown／HTML／图片清单，输出 HTML／Markdown／EPUB／项目 JSON。
 English: Batch-merge TXT/Markdown/HTML/image lists into HTML, Markdown, EPUB or project JSON.
@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 APP_NAME = "匯冊匠 FolioBinder by LightSalt"
 TEXT_EXTS = {".txt", ".md", ".markdown", ".html", ".htm"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"}

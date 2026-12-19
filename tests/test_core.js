@@ -179,12 +179,8 @@ test('stripKeys removes nested keys/tokens, keeps content', () => {
   assert.strictEqual(out.title, '書'); assert.strictEqual(out.nested.keep, 1); assert.strictEqual(out.list[0].v, 2);
   assert.strictEqual(input.apiKey, 'FAKE-test-key'); // original untouched
 });
-test('adVisible: free adult sees demo, church/paid/child/elder/SEN/focus never', () => {
-  assert.strictEqual(core.adVisible({}), true);
-  for (const opts of [{ church: true }, { paid: true }, { mode: 'child' }, { age: 'child' },
-                      { elder: true }, { sen: true }, { focus: true }]) {
-    assert.strictEqual(core.adVisible(opts), false, JSON.stringify(opts));
-  }
+test('ad-free edition: no ad slot logic (2026-12-19)', () => {
+  assert.strictEqual(core.adVisible, undefined);
 });
 test('detectProvider recognises fake test key prefixes', () => {
   assert.strictEqual(core.detectProvider('sk-ant-FAKE-test'), 'anthropic');
@@ -233,7 +229,7 @@ test('validateFileSize thresholds', () => {
 });
 test('defaultProject/defaultSettings shape', () => {
   const p = core.defaultProject();
-  assert.strictEqual(p.version, '1.3.0');
+  assert.strictEqual(p.version, '1.3.1');
   assert.deepStrictEqual(p.chapters, []);
   assert.strictEqual(p.settings.pageSize, 'A5');
   assert.strictEqual(p.meta.language, 'zh-Hant');

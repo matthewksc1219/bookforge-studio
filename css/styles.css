@@ -97,8 +97,6 @@ details.card summary{font-size:1.25em;font-weight:700;cursor:pointer;padding:4px
 .book-page .pnum{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#777;font-size:.85em}
 .book-page .hdr,.book-page .ftr{text-align:center;color:#777;font-size:.8em}
 .book-page ol{line-height:2}
-.ad{border:1.5px dashed var(--muted);border-radius:var(--radius);padding:18px;text-align:center;
-  color:var(--muted);background:var(--surface);display:flex;flex-direction:column;gap:8px;align-items:center}
 .export-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .provider-list{padding-left:1.2em}.provider-list li{margin:10px 0}
 .provider-list .kind{font-size:.8em;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px}
@@ -125,4 +123,4 @@ body.age-child #aiCard{display:none!important}
   .book-page{aspect-ratio:auto;min-height:420px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.topbar,.steps,.layout>.col:first-child,.layout>.col:last-child,.ad,.notice,.status,footer{display:none!important}}
+@media print{.topbar,.steps,.layout>.col:first-child,.layout>.col:last-child,.notice,.status,footer{display:none!important}}

@@ -1,4 +1,4 @@
-/* BookForge Studio core tests — Node assert, no deps. Run: node tests/test_core.js */
+/* FolioBinder core tests — Node assert, no deps. Run: node tests/test_core.js */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -233,7 +233,7 @@ test('validateFileSize thresholds', () => {
 });
 test('defaultProject/defaultSettings shape', () => {
   const p = core.defaultProject();
-  assert.strictEqual(p.version, '1.2.0');
+  assert.strictEqual(p.version, '1.3.0');
   assert.deepStrictEqual(p.chapters, []);
   assert.strictEqual(p.settings.pageSize, 'A5');
   assert.strictEqual(p.meta.language, 'zh-Hant');

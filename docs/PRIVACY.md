@@ -1,4 +1,4 @@
-# 私隱說明：《合書工坊 BookForge Studio by LightSalt》
+# 私隱說明：《匯冊匠 FolioBinder by LightSalt》
 
 最後更新：2026-12-19（v1.0.0）。本文件描述產品設計的私隱行為；正式公開發布前須按實際部署（託管、廣告、分析）再核對更新。
 

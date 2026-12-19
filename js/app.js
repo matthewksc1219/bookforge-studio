@@ -1,7 +1,7 @@
-/* 合書工坊 BookForge Studio by LightSalt app — browser UI. All processing local; CDN engines only. */
+/* 匯冊匠 FolioBinder by LightSalt app — browser UI. All processing local; CDN engines only. */
 (function () {
   'use strict';
-  var Core = window.BookForgeCore, I18N = window.BookForgeI18N;
+  var Core = window.FolioBinderCore, I18N = window.FolioBinderI18N;
   var $ = function (id) { return document.getElementById(id); };
   var esc = Core.escapeHtml;
 
@@ -891,7 +891,7 @@
     });
     $('expJson').addEventListener('click', function () {
       download(new Blob([JSON.stringify(Core.stripKeys(project), null, 2)], { type: 'application/json' }),
-        bookName() + '.bookforge.json');
+        bookName() + '.foliobinder.json');
     });
     $('impJsonBtn').addEventListener('click', function () { $('impJson').click(); });
     $('impJson').addEventListener('change', async function () {

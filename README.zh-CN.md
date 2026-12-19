@@ -1,4 +1,4 @@
-# 合书工坊 BookForge Studio by LightSalt
+# 汇册匠 FolioBinder by LightSalt
 
 多来源文件／图片合并 → 章节编排 → 书籍排版 → PDF／EPUB／HTML／Markdown／DOCX 输出。OCR 必备、本机优先、一般／进阶双模式、繁体／简体／英文三语。适合教师、教会同工、长者回忆录、家庭文集、自出版新手至专业编辑。
 
@@ -40,7 +40,7 @@
 
 - 首次打开需要网络加载函数库／OCR 语言包，不标示 100% 离线；浏览器存储有容量上限，大书稿请分段备份。
 - OCR 与 AI 结果可能有错，重要内容人工校对；AI 费用自付，免费额度申请前查官网。
-- 英文名「BookForge Studio by LightSalt」中的「BookForge Studio」已有同名同类产品，商标／域名正式查核未完成，公开前须处理（[docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)）。
+- 名称「汇册匠 FolioBinder by LightSalt」快速查核未见完全同名同类产品，但商标／域名／社交正式查核未完成，不宣称已清权，公开推广／收款前须处理（[docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)）。
 - 未验事项：真机版面与朗读质量、真 AI Key 连线、印刷厂 PDF 验收。
 
 ## 文件

@@ -1,22 +1,24 @@
-# 名稱與設計：《合書工坊 BookForge Studio by LightSalt》
+# 名稱與設計：《匯冊匠 FolioBinder by LightSalt》
 
-查核日期：2026-12-19。名稱已定為《合書工坊 BookForge Studio by LightSalt》（中文「合書工坊」為主名，英文名加 by LightSalt 區分）、repo slug `bookforge-studio`（不變）；正式採用／公開品牌前必須完成商標、域名、社交帳號正式查核（見下「重要發現」）。
+查核日期：2026-12-19。Kenny 決定中英文名一齊改，採用《匯冊匠 FolioBinder by LightSalt》（繁體「匯冊匠」、簡體「汇册匠」），取代原名「合書工坊 BookForge Studio by LightSalt」；repo slug 目標 `foliobinder`（GitHub 舊連結會自動跳轉）。新名快速查核未見完全同名同類產品，但**未做正式商標／域名／社交查冊，唔宣稱已清權**；公開推廣／收款前必須完成正式查核。
 
-## 名稱候選（3 個）
+## 改名理由
+
+原英文名「BookForge Studio」已有同名同類產品（Windows 本機桌面書籍製作程式、Mac App Store「BookForge: Book Writing Studio」、GitHub 一鍵製書程式等），舊候選 BookSmith／BookBinder／Tomeforge 查核亦已有同類產品使用，故中英文一齊改用新造組合名減撞名風險。
+
+## 名稱候選（3 個，2026-12-19 快速查核）
 
 | 候選 | 繁體名 | 英文名 | 理由 | 風險 |
 |---|---|---|---|---|
-| 1（已採用） | 合書工坊 | BookForge Studio by LightSalt | 「合」點出多來源合併、「工坊」親切手作感；英文 Forge 有鍛造書本意象，by LightSalt 作品牌區分 | 英文名主體「BookForge Studio」已有同名同類產品（見下），加 by LightSalt 區分後公開前仍須正式查核 |
-| 2 | 書頁工坊 | PageForge Studio | 突出排版頁面、易記 | Forge 類名常見，查核工作量相若 |
-| 3 | 合卷書房 | BoundTogether Studio | 「合卷」文雅、書房溫暖，適合教會／長者 | 英文較長、搜尋性弱 |
+| 1（已採用） | 匯冊匠 | FolioBinder by LightSalt | 「匯」點出多來源合併、「冊匠」有匠人製書感；Folio（書頁）＋Binder（裝訂）一睇就明，by LightSalt 作品牌區分 | 快速查核未見完全同名同類；正式查冊未完成 |
+| 2 | 編頁成冊 | PageToTome by LightSalt | 最直白易明，長者新手一聽就知 | 英文較長、品牌感弱 |
+| 3 | 冊頁工坊 | LeafBind Studio by LightSalt | 保留工坊感覺，Leaf 係書頁文雅講法 | LeafBind 通用詞組合，查核工作量相若 |
 
-已採用：中文名「合書工坊」為主品牌（香港用字、易記、與功能貼合），英文名定為 BookForge Studio by LightSalt。正式查核未完成前不宣稱名稱可用；改公開品牌／倉庫名前先記錄建議、經 Kenny 批准，不擅自改。
+已採用：匯冊匠 FolioBinder by LightSalt。正式查核未完成前不宣稱名稱可用。
 
-## 重要發現：同名產品已存在（2026-12-19 網上查核）
+## 查核狀態與待辦
 
-搜尋「BookForge Studio」發現多個同名／近名同類產品，包括：一個 Windows 本機桌面書籍製作程式（BookForge Studio，MIT，2026-10 發布 v0.4.0）；Mac App Store「BookForge: Book Writing Studio」；GitHub「chunksbabyruth/BookForge」一鍵製書程式；以及 BookForge Publisher／Typeset Studio 等推廣內容。中文「合書工坊」未見明顯同名軟件（搜尋結果以英文同名為主）。
-
-結論：**未完成正式查核，不可宣稱名稱可用**。公開發布／收款前必須：查香港知識產權署商標、主要市場商標（如 USPTO／EUIPO）、域名（.com／.hk／.app 等）、社交帳號（YouTube／Instagram／Facebook／Threads）、GitHub 組織名；如衝突，優先改英文名保留中文名。來源：https://unupunct.duckdns.org/projects/bookforge-studio/ ；https://apps.apple.com/us/app/bookforge-book-writing-studio/id6814629406?mt=12 ；https://github.com/chunksbabyruth/BookForge
+快速網上查核（2026-12-19）未見「匯冊匠／FolioBinder by LightSalt」完全同名同類產品；此非法律商標檢索。公開推廣／收款前必須：查香港知識產權署商標、主要市場商標（如 USPTO／EUIPO）、域名（.com／.hk／.app 等）、社交帳號（YouTube／Instagram／Facebook／Threads）、GitHub 組織名；如衝突再改名。
 
 ## 圖示概念
 

@@ -1,9 +1,9 @@
-/* 合書工坊 BookForge Studio by LightSalt i18n — zh-Hant (HK) / zh-Hans / en, identical key sets. UMD. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.BookForgeI18N=factory();})(typeof self!=='undefined'?self:this,function(){
+/* 匯冊匠 FolioBinder by LightSalt i18n — zh-Hant (HK) / zh-Hans / en, identical key sets. UMD. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.FolioBinderI18N=factory();})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 var STRINGS={
  "zh-Hant": {
-  "appTitle": "合書工坊 BookForge Studio by LightSalt",
+  "appTitle": "匯冊匠 FolioBinder by LightSalt",
   "appSubtitle": "將檔案、圖片同掃描合併排版成書",
   "tagline": "唔使識排版，三步成書",
   "modeGeneral": "一般模式",
@@ -208,7 +208,7 @@ var STRINGS={
   "keyboardHint": "可用鍵盤 Tab 移動、Enter 確認；章節可用上移／下移掣排序",
   "dragHint": "拖放章節可以排序",
   "sampleTitle": "小島燈塔",
-  "sampleAuthor": "合書工坊範例",
+  "sampleAuthor": "匯冊匠範例",
   "bookTemplate": "書籍範本起步",
   "bookTemplateHint": "揀一個範本，章節骨架會加到現有章節後面，唔會刪走你嘅內容；之後隨意改名、刪減。",
   "applyTemplate": "套用範本",
@@ -224,7 +224,7 @@ var STRINGS={
   "warnInvalidIsbn": "ISBN 校驗唔通過，請檢查數字（電子書會改用自動編號）"
  },
  "zh-Hans": {
-  "appTitle": "合书工坊 BookForge Studio by LightSalt",
+  "appTitle": "汇册匠 FolioBinder by LightSalt",
   "appSubtitle": "将文件、图片与扫描合并排版成书",
   "tagline": "不用懂排版，三步成书",
   "modeGeneral": "一般模式",
@@ -429,7 +429,7 @@ var STRINGS={
   "keyboardHint": "可用键盘 Tab 移动、Enter 确认；章节可用上移／下移按钮排序",
   "dragHint": "拖放章节可以排序",
   "sampleTitle": "小岛灯塔",
-  "sampleAuthor": "合书工坊范例",
+  "sampleAuthor": "汇册匠范例",
   "bookTemplate": "书籍范本起步",
   "bookTemplateHint": "选一个范本，章节骨架会加到现有章节后面，不会删走你的内容；之后随意改名、删减。",
   "applyTemplate": "套用范本",
@@ -445,7 +445,7 @@ var STRINGS={
   "warnInvalidIsbn": "ISBN 校验不通过，请检查数字（电子书会改用自动编号）"
  },
  "en": {
-  "appTitle": "BookForge Studio by LightSalt （合書工坊）",
+  "appTitle": "FolioBinder by LightSalt",
   "appSubtitle": "Merge files, images and scans into a book",
   "tagline": "No layout skills needed — a book in three steps",
   "modeGeneral": "Simple mode",
@@ -650,7 +650,7 @@ var STRINGS={
   "keyboardHint": "Keyboard: Tab to move, Enter to confirm; use up/down buttons to reorder",
   "dragHint": "Drag chapters to reorder",
   "sampleTitle": "The Island Lighthouse",
-  "sampleAuthor": "BookForge sample",
+  "sampleAuthor": "FolioBinder sample",
   "bookTemplate": "Start from a book template",
   "bookTemplateHint": "Pick a template and its chapter skeleton is added after your existing chapters — nothing of yours is deleted. Rename or remove chapters freely afterwards.",
   "applyTemplate": "Apply template",

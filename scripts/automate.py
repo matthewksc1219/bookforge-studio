@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-合書工坊 BookForge Studio by LightSalt 一鍵流水線
+匯冊匠 FolioBinder by LightSalt 一鍵流水線
 測試 (Node + Python) → 三語檢查 → 密鑰掃描 → 打包 zip + SHA-256 → manifest.json → 合併報告
 
 用法:
@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 DIST = ROOT / "dist"
 
 # 密鑰模式：只報告檔名／行號／模式名，永不印出疑似密鑰本身
@@ -93,7 +93,7 @@ def secret_scan():
 def package_zip():
     print("\n=== 打包 Package ===")
     DIST.mkdir(exist_ok=True)
-    zip_path = DIST / f"BookForgeStudio-v{VERSION}.zip"
+    zip_path = DIST / f"FolioBinder-v{VERSION}.zip"
     included = []
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(ROOT.rglob("*")):
@@ -107,7 +107,7 @@ def package_zip():
             zf.write(path, rel.as_posix())
             included.append(rel.as_posix())
     digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-    (DIST / f"BookForgeStudio-v{VERSION}.zip.sha256").write_text(
+    (DIST / f"FolioBinder-v{VERSION}.zip.sha256").write_text(
         f"{digest}  {zip_path.name}\n", encoding="utf-8")
     print(f"  {zip_path.relative_to(ROOT)}（{len(included)} 檔，{zip_path.stat().st_size} bytes）")
     print(f"  SHA-256: {digest}")
@@ -115,7 +115,7 @@ def package_zip():
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="合書工坊 BookForge Studio by LightSalt 一鍵流水線：測試→三語→密鑰掃描→打包→manifest→合併報告")
+    parser = argparse.ArgumentParser(description="匯冊匠 FolioBinder by LightSalt 一鍵流水線：測試→三語→密鑰掃描→打包→manifest→合併報告")
     parser.add_argument("--skip-zip", action="store_true", help="跳過打包 zip（仍出 manifest 與報告）")
     parser.add_argument("--skip-tests", action="store_true", help="跳過測試（只做掃描／打包；慎用）")
     args = parser.parse_args(argv)
@@ -152,8 +152,10 @@ def main(argv=None) -> int:
 
     DIST.mkdir(exist_ok=True)
     manifest = {
-        "app": "合書工坊 BookForge Studio by LightSalt",
-        "nameZhHant": "合書工坊",
+        "app": "匯冊匠 FolioBinder by LightSalt",
+        "nameZhHant": "匯冊匠",
+        "nameZhHans": "汇册匠",
+        "nameEn": "FolioBinder by LightSalt",
         "version": VERSION,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "testsSkipped": bool(args.skip_tests),

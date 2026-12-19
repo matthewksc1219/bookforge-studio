@@ -1,6 +1,6 @@
-/* BookForge Studio service worker — app shell cache; CDN engines cached at runtime.
+/* FolioBinder service worker — app shell cache; CDN engines cached at runtime.
    First open needs network; not claimed 100% offline. */
-var CACHE = 'bookforge-v1.2.0';
+var CACHE = 'foliobinder-v1.3.0';
 var SHELL = [
   './', './index.html', './css/styles.css',
   './js/core.js', './js/i18n.js', './js/app.js',

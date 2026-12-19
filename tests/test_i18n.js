@@ -1,4 +1,4 @@
-/* BookForge Studio i18n tests — 三語 key 完整對齊、無空字串。Run: node tests/test_i18n.js */
+/* FolioBinder i18n tests — 三語 key 完整對齊、無空字串。Run: node tests/test_i18n.js */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""BookForge Studio CLI 測試 (unittest)。執行：python3 -m unittest tests.test_cli -v"""
+"""FolioBinder CLI 測試 (unittest)。執行：python3 -m unittest tests.test_cli -v"""
 import json
 import os
 import subprocess
@@ -10,9 +10,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CLI = ROOT / "cli" / "bookforge.py"
+CLI = ROOT / "cli" / "foliobinder.py"
 sys.path.insert(0, str(ROOT / "cli"))
-import bookforge  # noqa: E402
+import foliobinder  # noqa: E402
 
 # 1x1 PNG
 PNG_1PX = bytes.fromhex(
@@ -142,8 +142,8 @@ class TestPreflight(CliTestBase):
         self.assertTrue(out.is_file())
 
     def test_preflight_function_duplicate_and_pages(self):
-        chapters = [bookforge.Chapter("同名", "字" * 500), bookforge.Chapter("同名", "字" * 500)]
-        report = bookforge.preflight(chapters, "A5")
+        chapters = [foliobinder.Chapter("同名", "字" * 500), foliobinder.Chapter("同名", "字" * 500)]
+        report = foliobinder.preflight(chapters, "A5")
         self.assertTrue(report["ok"])
         self.assertTrue(any("重覆" in w for w in report["warnings"]))
         self.assertEqual(report["stats"]["words"], 1000)
@@ -153,7 +153,7 @@ class TestPreflight(CliTestBase):
 class TestOcrAndPdfHonesty(CliTestBase):
     def test_ocr_missing_engine_honest_error(self):
         # PATH 清空 → 找不到 tesseract，必須誠實報錯畀安裝指引，唔可假裝成功
-        proc = run_cli(["ocr", str(self.dir / "cover.png")], env={"PATH": "/nonexistent-bookforge"})
+        proc = run_cli(["ocr", str(self.dir / "cover.png")], env={"PATH": "/nonexistent-foliobinder"})
         self.assertEqual(proc.returncode, 2)
         combined = proc.stdout + proc.stderr
         self.assertIn("tesseract", combined)
@@ -161,7 +161,7 @@ class TestOcrAndPdfHonesty(CliTestBase):
         self.assertNotIn("完成", combined)
 
     def test_ocr_missing_image_with_engine_absent_still_honest(self):
-        proc = run_cli(["ocr", str(self.dir / "nope.png")], env={"PATH": "/nonexistent-bookforge"})
+        proc = run_cli(["ocr", str(self.dir / "nope.png")], env={"PATH": "/nonexistent-foliobinder"})
         self.assertEqual(proc.returncode, 2)
 
     def test_extract_pdf_honest(self):
@@ -176,20 +176,20 @@ class TestOcrAndPdfHonesty(CliTestBase):
 
 class TestHelpersAndHelp(unittest.TestCase):
     def test_word_count_mixed(self):
-        self.assertEqual(bookforge.word_count("你好世界 hello world"), 6)
+        self.assertEqual(foliobinder.word_count("你好世界 hello world"), 6)
 
     def test_sanitize_filename(self):
-        self.assertEqual(bookforge.sanitize_filename('a/b:c*d?e"f<g>h|i'), "a_b_c_d_e_f_g_h_i")
-        self.assertEqual(bookforge.sanitize_filename("   "), "bookforge")
+        self.assertEqual(foliobinder.sanitize_filename('a/b:c*d?e"f<g>h|i'), "a_b_c_d_e_f_g_h_i")
+        self.assertEqual(foliobinder.sanitize_filename("   "), "foliobinder")
 
     def test_help_trilingual_and_version(self):
         proc = run_cli(["--help"])
         self.assertEqual(proc.returncode, 0)
-        self.assertIn("合書工坊", proc.stdout)
-        self.assertIn("合书工坊", proc.stdout)
-        self.assertIn("BookForge Studio", proc.stdout)
+        self.assertIn("匯冊匠", proc.stdout)
+        self.assertIn("汇册匠", proc.stdout)
+        self.assertIn("FolioBinder", proc.stdout)
         proc = run_cli(["--version"])
-        self.assertIn("1.0.0", proc.stdout)
+        self.assertIn("1.3.0", proc.stdout)
 
 
 if __name__ == "__main__":

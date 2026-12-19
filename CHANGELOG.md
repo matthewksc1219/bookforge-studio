@@ -1,5 +1,12 @@
 # 更新紀錄 Changelog
 
+## v1.3.0 — 2026-12-19（中英文全面改名）
+
+- 改名：原名「合書工坊 BookForge Studio by LightSalt」改為「匯冊匠 FolioBinder by LightSalt」（簡體「汇册匠 FolioBinder by LightSalt」、英文「FolioBinder by LightSalt」）。原因：原英文名已有同名同類產品，舊候選 BookSmith／BookBinder／Tomeforge 查核亦已有同類產品使用；Kenny 決定中英文一齊改並採用推薦名。
+- 同步更新：介面三語標題與文案、manifest、README 三語、全部 docs、CLI 改名 cli/foliobinder.py（prog foliobinder）、workflow 名稱與打包檔名（FolioBinder-web.zip／FolioBinder-cli.zip）、scripts/automate.py 打包名（FolioBinder-v1.3.0.zip）、範例作者名、圖示 aria-label／title（圖示本身無文字，保留）。
+- 倉庫 slug 目標改為 foliobinder（GitHub 舊連結自動跳轉）。
+- 查核狀態：新名快速查核未見完全同名同類產品，但未做正式商標／域名／社交查冊，唔宣稱已清權；公開推廣／收款前須正式查核。
+
 ## v1.2.0 — 2026-12-19（核心範本＋EPUB 元數據／無障礙）
 
 - 書籍範本起步（產品比較缺口第一批）：新增 5 個原創範本——長者回憶錄（大字 14pt／寬行距）、家庭相冊文集、教會小冊子、學校教材／練習冊、小說／故事集；每範本含三語章節骨架（標題＋引導提示）同建議版面設定。套用只會將骨架加到現有章節後面、唔刪用戶內容，已有章節時先確認，可復原；一般模式 import 卡直接揀、即時跟介面語言。

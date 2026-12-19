@@ -1,4 +1,4 @@
-# 產品比較：《合書工坊 BookForge Studio by LightSalt》
+# 產品比較：《匯冊匠 FolioBinder by LightSalt》
 
 查核日期：2026-12-19。價格以美元列示、未含稅，隨地區與時間變動，購買前查官網。本文件借鑑設計模式，不抄襲程式碼、品牌或文案；查不到或來源不一致者標「未核實」，不編造。
 
@@ -80,7 +80,7 @@
 
 ## 比較表
 
-| 維度 | 合書工坊（本產品） | Book Creator | Atticus／Vellum | Reedsy Studio | InDesign／Affinity／Scribus | Blurb | Calibre／Sigil |
+| 維度 | 匯冊匠（本產品） | Book Creator | Atticus／Vellum | Reedsy Studio | InDesign／Affinity／Scribus | Blurb | Calibre／Sigil |
 |---|---|---|---|---|---|---|---|
 | 核心功能 | 多來源合併＋章節編排＋排版＋OCR＋5 格式匯出 | 多媒體教室書 | 單書稿排版 | 寫作＋自動排版 | 自由版面設計 | 相片書印刷 | 電子書轉換／編輯 |
 | OCR | 必備（本機 Tesseract） | 無（未核實有） | 無 | 無 | 無（另購） | 無 | 無 |

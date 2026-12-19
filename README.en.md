@@ -1,4 +1,4 @@
-# BookForge Studio by LightSalt （合書工坊）
+# FolioBinder by LightSalt
 
 Merge multi-source documents and images → organise chapters → typeset a book → export PDF / EPUB / HTML / Markdown / DOCX. Built-in OCR, local-first, Simple / Advanced dual modes, Traditional Chinese / Simplified Chinese / English. For teachers, church workers, elder memoirs, family collections, and self-publishers from beginner to professional editor.
 
@@ -40,7 +40,7 @@ The command-line version lives in `cli/`; run `cli --help` for authoritative usa
 
 - First launch needs a network connection to load libraries / OCR language packs; not labelled 100% offline. Browser storage is limited; back up large manuscripts in parts.
 - OCR and AI results can be wrong; proofread important content. AI usage costs are yours; check official sites for free-tier limits before applying.
-- The "BookForge Studio" part of the English name "BookForge Studio by LightSalt" is already used by similar products; formal trademark / domain checks are not complete and must be resolved before public release ([docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)).
+- A quick check found no identical same-category product for "FolioBinder by LightSalt", but formal trademark / domain / social checks are not complete; no clearance is claimed, and they must be resolved before public promotion or charging ([docs/NAME-AND-DESIGN.md](docs/NAME-AND-DESIGN.md)).
 - Unverified: real-device layout and read-aloud quality, live AI key connections, print-shop PDF acceptance.
 
 ## Docs

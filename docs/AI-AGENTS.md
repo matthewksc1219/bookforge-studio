@@ -1,4 +1,4 @@
-# AI Agent 引導資料：《合書工坊 BookForge Studio by LightSalt》
+# AI Agent 引導資料：《匯冊匠 FolioBinder by LightSalt》
 
 查核日期：2026-12-19。原則：**免費優先（唔綁卡優先）、本地 Agent 私隱優先、付費只列可選並明示收費**；免費額度經常變，申請前查官網，本文件不編造額度。AI Agent Key 不多於 5 個，只存用戶裝置（預設 session，勾選先存 localStorage），絕不上傳後端、匯出項目自動剔除、費用自付。無 Key 時本機基本功能照常可用（合併、排版、OCR、匯出），AI 角色誠實標示不可用，額度用完降級本機、唔彈付費升級。
 

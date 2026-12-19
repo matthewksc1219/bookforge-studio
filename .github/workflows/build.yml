@@ -1,4 +1,4 @@
-name: BookForge Studio CI
+name: FolioBinder CI
 
 "on":
   push:
@@ -56,15 +56,15 @@ jobs:
           # CLI：程式＋說明＋測試
           cp -r cli staging-cli/
           cp -r tests staging-cli/ || true
-          (cd staging-web && zip -r ../dist/BookForgeStudio-web.zip .)
-          (cd staging-cli && zip -r ../dist/BookForgeStudio-cli.zip .)
+          (cd staging-web && zip -r ../dist/FolioBinder-web.zip .)
+          (cd staging-cli && zip -r ../dist/FolioBinder-cli.zip .)
           cd dist && sha256sum *.zip > SHA256SUMS.txt && ls -la
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: bookforge-studio-${{ github.ref_name }}
+          name: foliobinder-${{ github.ref_name }}
           path: |
-            dist/BookForgeStudio-web.zip
-            dist/BookForgeStudio-cli.zip
+            dist/FolioBinder-web.zip
+            dist/FolioBinder-cli.zip
             dist/SHA256SUMS.txt
           if-no-files-found: error

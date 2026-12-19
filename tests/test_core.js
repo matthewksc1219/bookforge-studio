@@ -104,6 +104,25 @@ test('preflight flags missing image and empty chapter', () => {
   assert.ok(r.issues.some(i => i.code === 'emptyChapter'));
 });
 
+test('preflight v1.1: noToc / duplicate titles / noContent / noAuthor', () => {
+  const noToc = core.preflight(project([ch('一', '內容'), ch('二', '內容二')], {}, { autoToc: false }));
+  assert.ok(noToc.issues.some(i => i.code === 'noToc' && i.level === 'warn'));
+  const dup = core.preflight(project([ch('同名', 'a'), ch('同名', 'b')]));
+  assert.ok(dup.issues.some(i => i.code === 'duplicateChapterTitle'));
+  const empty = core.preflight(project([ch('空一', ''), ch('空二', '  ')]));
+  assert.ok(empty.issues.some(i => i.code === 'noContent' && i.level === 'error'));
+  assert.strictEqual(empty.ok, false);
+  const noAuthor = core.preflight(project([ch('一', '內容')], { author: '' }));
+  assert.ok(noAuthor.issues.some(i => i.code === 'noAuthor' && i.level === 'info'));
+});
+test('exportGate: errors block, warnings confirm, clean passes', () => {
+  assert.strictEqual(core.exportGate(project([])).blocked, true);
+  const warn = core.exportGate(project([ch('一', '內容'), ch('二', '內容')], {}, { autoToc: false }));
+  assert.strictEqual(warn.blocked, false); assert.strictEqual(warn.needsConfirm, true);
+  const clean = core.exportGate(project([ch('一', '內容')]));
+  assert.strictEqual(clean.blocked, false); assert.strictEqual(clean.needsConfirm, false);
+});
+
 /* ---- exports ---- */
 test('toMarkdown has title, TOC, chapters, image note', () => {
   const img = core.createChapter({ title: '插圖', type: 'image', caption: '圖說', imageDataUrl: 'data:image/png;base64,' + 'A'.repeat(300000) });
@@ -214,7 +233,7 @@ test('validateFileSize thresholds', () => {
 });
 test('defaultProject/defaultSettings shape', () => {
   const p = core.defaultProject();
-  assert.strictEqual(p.version, '1.0.0');
+  assert.strictEqual(p.version, '1.1.0');
   assert.deepStrictEqual(p.chapters, []);
   assert.strictEqual(p.settings.pageSize, 'A5');
   assert.strictEqual(p.meta.language, 'zh-Hant');

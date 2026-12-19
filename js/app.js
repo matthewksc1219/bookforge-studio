@@ -7,7 +7,7 @@
 
   var prefs = loadJson('bf_prefs', null) || {
     mode: 'general', lang: 'zh-Hant', age: 'adult', church: false, paid: false,
-    focus: false, contrast: false, fontScale: 'normal', adClosed: false
+    focus: false, contrast: false, reduceMotion: false, fontScale: 'normal', adClosed: false
   };
   var project = loadJson('bf_project', null) || Core.defaultProject();
   if (!project.chapters || !project.meta || !project.settings) project = Core.defaultProject();
@@ -62,6 +62,7 @@
       prefs.age === 'child' ? 'age-child' : '',
       prefs.focus ? 'focus' : '',
       prefs.contrast ? 'contrast' : '',
+      prefs.reduceMotion ? 'reduce-motion' : '',
       'font-' + prefs.fontScale
     ].join(' ').trim();
     $('modeGeneral').setAttribute('aria-pressed', prefs.mode === 'general');
@@ -71,6 +72,7 @@
     $('paidDemo').checked = !!prefs.paid;
     $('focusMode').checked = !!prefs.focus;
     $('highContrast').checked = !!prefs.contrast;
+    $('reduceMotion').checked = !!prefs.reduceMotion;
     $('fontScale').value = prefs.fontScale;
     var showAd = Core.adVisible({
       mode: prefs.age, age: prefs.age, church: prefs.church, paid: prefs.paid,
@@ -208,7 +210,9 @@
     var codeKey = {
       noTitle: 'warnNoTitle', noCoverImage: 'warnNoCoverImage', noChapters: 'warnNoChapters',
       noChapterTitle: 'warnNoChapterTitle', emptyChapter: 'warnEmptyChapter',
-      largeImage: 'warnLargeImage', missingImage: 'warnMissingImage'
+      largeImage: 'warnLargeImage', missingImage: 'warnMissingImage',
+      noAuthor: 'warnNoAuthor', noToc: 'warnNoToc',
+      duplicateChapterTitle: 'warnDuplicateChapterTitle', noContent: 'warnNoContent'
     };
     if (!pf.issues.length) {
       ul.innerHTML = '<li>✓ ' + esc(t('preflightOk')) + '</li>';
@@ -634,7 +638,7 @@
     });
     $('ageSelect').addEventListener('change', function () { prefs.age = this.value; applyPrefs(); });
     $('adClose').addEventListener('click', function () { prefs.adClosed = true; applyPrefs(); });
-    [['churchMode', 'church'], ['paidDemo', 'paid'], ['focusMode', 'focus'], ['highContrast', 'contrast']]
+    [['churchMode', 'church'], ['paidDemo', 'paid'], ['focusMode', 'focus'], ['highContrast', 'contrast'], ['reduceMotion', 'reduceMotion']]
       .forEach(function (pair) {
         $(pair[0]).addEventListener('change', function () {
           prefs[pair[1]] = this.checked; prefs.adClosed = false; applyPrefs();
@@ -821,24 +825,37 @@
     });
 
     /* Export events */
+    function exportAllowed() {
+      var gate = Core.exportGate(project);
+      renderPreflight();
+      if (gate.blocked) { status(t('exportBlocked'), true); return false; }
+      if (gate.needsConfirm && !window.confirm(t('exportConfirm') + '\n' +
+        gate.warnings.map(function (w) { return '⚠ ' + t({noTitle:'warnNoTitle',noChapterTitle:'warnNoChapterTitle',emptyChapter:'warnEmptyChapter',largeImage:'warnLargeImage',noToc:'warnNoToc',duplicateChapterTitle:'warnDuplicateChapterTitle'}[w.code] || w.code); }).join('\n'))) return false;
+      return true;
+    }
     $('expPdf').addEventListener('click', function () {
+      if (!exportAllowed()) return;
       var w = window.open('', '_blank');
       if (!w) { status(t('msgError') + ': popup blocked', true); return; }
       w.document.open(); w.document.write(Core.toHTML(project)); w.document.close();
       setTimeout(function () { w.focus(); w.print(); }, 600);
     });
     $('expEpub').addEventListener('click', async function () {
+      if (!exportAllowed()) return;
       try { download(await zipFiles(Core.epubFiles(project), 'mimetype'), bookName() + '.epub'); status(t('msgDone')); }
       catch (e) { status(t('msgError') + ': ' + e.message, true); }
     });
     $('expDocx').addEventListener('click', async function () {
+      if (!exportAllowed()) return;
       try { download(await zipFiles(Core.docxFiles(project)), bookName() + '.docx'); status(t('msgDone')); }
       catch (e) { status(t('msgError') + ': ' + e.message, true); }
     });
     $('expHtml').addEventListener('click', function () {
+      if (!exportAllowed()) return;
       download(new Blob([Core.toHTML(project)], { type: 'text/html;charset=utf-8' }), bookName() + '.html');
     });
     $('expMd').addEventListener('click', function () {
+      if (!exportAllowed()) return;
       download(new Blob([Core.toMarkdown(project)], { type: 'text/markdown;charset=utf-8' }), bookName() + '.md');
     });
     $('expJson').addEventListener('click', function () {
@@ -859,6 +876,23 @@
         syncSettingsInputs(); renderAll(); saveProject(); status(t('msgDone'));
       } catch (e) { status(t('msgError') + ': ' + e.message, true); }
       this.value = '';
+    });
+
+    /* Keyboard shortcuts (see 設定同無障礙 → 鍵盤快捷鍵) */
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+      var mod = e.ctrlKey || e.metaKey;
+      if (mod && (e.key === 'z' || e.key === 'Z')) {
+        e.preventDefault();
+        $(e.shiftKey ? 'redoBtn' : 'undoBtn').click();
+      } else if (mod && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault(); saveProject(); status(t('msgSaved'));
+      } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault(); moveSelected(e.key === 'ArrowUp' ? -1 : 1);
+      } else if (!typing && e.key === '?') {
+        var d = $('shortcutsHelp'); if (d) { d.open = !d.open; if (d.open) d.scrollIntoView({ block: 'nearest' }); }
+      }
     });
   }
 

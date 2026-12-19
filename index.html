@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合書工坊 BookForge Studio</title>
+<meta name="description" content="將 PDF、圖片、Word 同掃描合併排版成書，輸出 PDF／EPUB／DOCX。Merge files into a book.">
+<meta name="theme-color" content="#16283d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip / 跳到內容</a>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/icon-192.png" alt="" width="52" height="52">
+    <div>
+      <h1 data-i18n="appTitle">合書工坊</h1>
+      <p data-i18n="appSubtitle">將檔案、圖片同掃描合併排版成書</p>
+    </div>
+  </div>
+  <div class="top-controls" role="group" aria-label="Mode and language">
+    <div class="seg" role="group" aria-label="mode">
+      <button id="modeGeneral" type="button" data-i18n="modeGeneral">一般模式</button>
+      <button id="modeAdvanced" type="button" data-i18n="modeAdvanced">進階模式</button>
+    </div>
+    <label><span data-i18n="language">語言</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="zh-Hant">繁體中文</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="en">English</option>
+      </select></label>
+    <label><span data-i18n="age">使用者</span>
+      <select id="ageSelect" aria-label="Age mode">
+        <option value="child" data-i18n="ageChild">小朋友</option>
+        <option value="teen" data-i18n="ageTeen">青少年</option>
+        <option value="adult" selected data-i18n="ageAdult">成年人</option>
+        <option value="elder" data-i18n="ageElder">長者</option>
+        <option value="sen" data-i18n="ageSen">SEN</option>
+      </select></label>
+  </div>
+</header>
+
+<p id="childNote" class="notice warn" hidden data-i18n="childNote"></p>
+<p class="notice" ><span data-i18n="firstOnline"></span> · <span data-i18n="localOnly"></span></p>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+
+<section class="steps" aria-label="Steps">
+  <article><h2 data-i18n="step1"></h2><p data-i18n="step1Desc"></p></article>
+  <article><h2 data-i18n="step2"></h2><p data-i18n="step2Desc"></p></article>
+  <article><h2 data-i18n="step3"></h2><p data-i18n="step3Desc"></p></article>
+</section>
+<p class="hint" data-i18n="generalHint"></p>
+
+<main id="main" class="layout">
+  <!-- Left: import + chapters -->
+  <div class="col">
+    <section class="card" aria-labelledby="importH">
+      <h2 id="importH" data-i18n="importTitle"></h2>
+      <p data-i18n="importDesc"></p>
+      <div id="dropZone" class="drop" tabindex="0" role="button" aria-label="Drop files">
+        <p data-i18n="dropHere"></p>
+        <button id="chooseFiles" type="button" class="primary big" data-i18n="chooseFiles"></button>
+        <input id="fileInput" type="file" multiple hidden
+          accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.txt,.md,.markdown,.html,.htm,.docx,.epub,image/*,text/plain">
+      </div>
+      <div class="advanced-only grid2">
+        <label><span data-i18n="pdfRange"></span><input id="pdfRange" type="text" placeholder="1-5,8"></label>
+        <label><span data-i18n="pdfRotate"></span>
+          <select id="pdfRotate"><option>0</option><option>90</option><option>180</option><option>270</option></select></label>
+      </div>
+      <div class="row">
+        <button id="sampleBook" type="button" data-i18n="sampleBook"></button>
+        <button id="clearProject" type="button" class="danger" data-i18n="clearProject"></button>
+      </div>
+      <p class="hint"><span data-i18n="cdnStatus"></span>: <span id="cdnStatus"></span></p>
+    </section>
+
+    <section class="card" aria-labelledby="chH">
+      <h2 id="chH"><span data-i18n="chapters"></span> <span id="chapterCount" class="badge"></span></h2>
+      <p class="hint" data-i18n="dragHint"></p>
+      <ol id="chapterList" class="chapter-list"></ol>
+      <p id="noChapters" data-i18n="noChapters"></p>
+      <div class="row">
+        <button id="addChapter" type="button" class="primary" data-i18n="addChapter"></button>
+        <button id="undoBtn" type="button" data-i18n="undo"></button>
+        <button id="redoBtn" type="button" data-i18n="redo"></button>
+      </div>
+      <p class="hint"><span data-i18n="wordCount"></span>: <strong id="totalWords">0</strong> ·
+        <span data-i18n="pagesEst"></span>: <strong id="totalPages">0</strong></p>
+    </section>
+
+    <div id="adSlot" class="ad" role="complementary" aria-label="Advertisement demo">
+      <span data-i18n="adDemo"></span>
+      <button id="adClose" type="button" data-i18n="adClose"></button>
+      <small data-i18n="adHiddenNote"></small>
+    </div>
+  </div>
+
+  <!-- Centre: editor + preview -->
+  <div class="col wide">
+    <section class="card" aria-labelledby="edH">
+      <h2 id="edH" data-i18n="editor"></h2>
+      <label><span data-i18n="chapterTitle"></span>
+        <input id="edTitle" type="text"></label>
+      <div id="edImageWrap" hidden>
+        <img id="edImage" alt="">
+        <label><span data-i18n="caption"></span><input id="edCaption" type="text"></label>
+        <label><span data-i18n="imageLayout"></span>
+          <select id="edLayout">
+            <option value="full" data-i18n="layoutFull"></option>
+            <option value="inline" data-i18n="layoutInline"></option>
+            <option value="center" data-i18n="layoutCenter"></option>
+          </select></label>
+      </div>
+      <label id="edContentWrap"><span data-i18n="chapterContent"></span>
+        <textarea id="edContent" rows="14"></textarea></label>
+      <div class="row wrap">
+        <button id="moveUp" type="button" data-i18n="moveUp"></button>
+        <button id="moveDown" type="button" data-i18n="moveDown"></button>
+        <button id="mergeNext" type="button" data-i18n="mergeNext"></button>
+        <button id="splitChapter" type="button" data-i18n="splitChapter"></button>
+        <button id="deleteChapter" type="button" class="danger" data-i18n="deleteChapter"></button>
+        <button id="readAloud" type="button" data-i18n="readAloud"></button>
+        <button id="stopRead" type="button" data-i18n="stopRead"></button>
+      </div>
+      <p class="hint" data-i18n="speechHonest"></p>
+      <p class="hint" data-i18n="keyboardHint"></p>
+    </section>
+
+    <section class="card" aria-labelledby="pvH">
+      <h2 id="pvH" data-i18n="preview"></h2>
+      <div id="preview" class="preview" aria-label="Book preview"></div>
+    </section>
+  </div>
+
+  <!-- Right: cover/layout/ocr/ai/export/settings -->
+  <div class="col">
+    <details class="card" open>
+      <summary data-i18n="cover"></summary>
+      <label><span data-i18n="bookTitle"></span><input id="metaTitle" type="text"></label>
+      <label><span data-i18n="author"></span><input id="metaAuthor" type="text"></label>
+      <label><span data-i18n="subtitle"></span><input id="metaSubtitle" type="text"></label>
+      <label><span data-i18n="coverImage"></span><input id="coverImage" type="file" accept="image/*"></label>
+      <label><span data-i18n="coverTemplate"></span>
+        <select id="coverTemplate">
+          <option value="classic" data-i18n="tplClassic"></option>
+          <option value="ocean" data-i18n="tplOcean"></option>
+          <option value="forest" data-i18n="tplForest"></option>
+          <option value="sunset" data-i18n="tplSunset"></option>
+        </select></label>
+    </details>
+
+    <details class="card advanced-only" open>
+      <summary data-i18n="layout"></summary>
+      <label><span data-i18n="pageSize"></span>
+        <select id="pageSize"><option>A4</option><option selected>A5</option><option>B5</option><option>Letter</option><option value="custom">Custom / 自訂</option></select></label>
+      <div class="grid2">
+        <label><span data-i18n="customW"></span><input id="customW" type="number" min="80" max="420" value="148"></label>
+        <label><span data-i18n="customH"></span><input id="customH" type="number" min="100" max="594" value="210"></label>
+        <label><span data-i18n="margin"></span><input id="marginMm" type="number" min="8" max="40" value="18"></label>
+        <label><span data-i18n="fontSize"></span><input id="fontSizePt" type="number" min="8" max="24" step="0.5" value="11"></label>
+        <label><span data-i18n="lineHeight"></span><input id="lineHeight" type="number" min="1.1" max="2.4" step="0.1" value="1.7"></label>
+        <label><span data-i18n="paraSpacing"></span><input id="paraSpacing" type="number" min="0" max="2" step="0.1" value="0.6"></label>
+        <label><span data-i18n="headingScale"></span><input id="headingScale" type="number" min="1.1" max="2.4" step="0.1" value="1.6"></label>
+      </div>
+      <label class="check"><input id="indent" type="checkbox" checked><span data-i18n="indent"></span></label>
+      <label class="check"><input id="autoToc" type="checkbox" checked><span data-i18n="autoToc"></span></label>
+      <label class="check"><input id="pageNumbers" type="checkbox" checked><span data-i18n="pageNumbers"></span></label>
+      <label class="check"><input id="chapterNewPage" type="checkbox" checked><span data-i18n="chapterNewPage"></span></label>
+      <label><span data-i18n="headerText"></span><input id="headerText" type="text"></label>
+      <label><span data-i18n="footerText"></span><input id="footerText" type="text"></label>
+    </details>
+
+    <details class="card" id="ocrCard">
+      <summary data-i18n="ocr"></summary>
+      <p data-i18n="ocrDesc"></p>
+      <fieldset><legend data-i18n="ocrLangs"></legend>
+        <label class="check"><input type="checkbox" class="ocrLang" value="chi_tra" checked><span data-i18n="langTra"></span></label>
+        <label class="check"><input type="checkbox" class="ocrLang" value="chi_sim"><span data-i18n="langSim"></span></label>
+        <label class="check"><input type="checkbox" class="ocrLang" value="eng" checked><span data-i18n="langEng"></span></label>
+      </fieldset>
+      <div class="grid2 advanced-only">
+        <label><span data-i18n="ocrRotate"></span>
+          <select id="ocrRotate"><option>0</option><option>90</option><option>180</option><option>270</option></select></label>
+      </div>
+      <label class="check"><input id="ocrGray" type="checkbox" checked><span data-i18n="ocrGray"></span></label>
+      <label class="check"><input id="ocrContrast" type="checkbox" checked><span data-i18n="ocrContrast"></span></label>
+      <div class="row wrap">
+        <button id="ocrPick" type="button" data-i18n="ocrPickImage"></button>
+        <input id="ocrFiles" type="file" accept="image/*" multiple hidden>
+        <button id="ocrPdf" type="button" data-i18n="ocrPdf"></button>
+        <button id="ocrCurrent" type="button" data-i18n="ocrCurrent"></button>
+      </div>
+      <label><span data-i18n="ocrProgress"></span>
+        <progress id="ocrProgress" value="0" max="100"></progress></label>
+      <p class="hint"><span data-i18n="ocrConfidence"></span>: <strong id="ocrConf">—</strong></p>
+      <label><span data-i18n="ocrResult"></span><textarea id="ocrResult" rows="8"></textarea></label>
+      <div class="row wrap">
+        <button id="ocrInsert" type="button" class="primary" data-i18n="ocrInsert"></button>
+        <button id="ocrAppend" type="button" data-i18n="ocrAppend"></button>
+      </div>
+      <p class="hint" data-i18n="ocrHonest"></p>
+    </details>
+
+    <details class="card" id="aiCard">
+      <summary data-i18n="ai"></summary>
+      <p data-i18n="aiDesc"></p>
+      <h3 data-i18n="aiWizard"></h3>
+      <label><span data-i18n="aiPrivacy"></span>
+        <select id="aiPrivacy"><option value="local" data-i18n="privacyLocal"></option><option value="cloud" data-i18n="privacyCloud"></option></select></label>
+      <label><span data-i18n="aiBudget"></span>
+        <select id="aiBudget"><option value="free" data-i18n="budgetFree"></option><option value="paid" data-i18n="budgetPaid"></option></select></label>
+      <p class="hint" data-i18n="recommend"></p>
+      <ul id="providerList" class="provider-list"></ul>
+      <p class="hint" data-i18n="hkNoGemini"></p>
+      <h3 data-i18n="aiSteps"></h3>
+      <ol class="steps-list"><li data-i18n="stepOpen"></li><li data-i18n="stepCreateKey"></li><li data-i18n="stepPaste"></li></ol>
+      <p class="hint" data-i18n="aiSafety"></p>
+      <div id="aiSlots"></div>
+      <label><span data-i18n="aiAction"></span>
+        <select id="aiActionType">
+          <option value="proof" data-i18n="roleProof"></option>
+          <option value="summary" data-i18n="roleSummary"></option>
+          <option value="translate" data-i18n="roleTranslate"></option>
+          <option value="ocr" data-i18n="roleOcr"></option>
+          <option value="layout" data-i18n="roleLayout"></option>
+        </select></label>
+      <button id="aiRun" type="button" class="primary" data-i18n="aiRun"></button>
+      <label><span data-i18n="aiPreview"></span><textarea id="aiResult" rows="8"></textarea></label>
+      <button id="aiApply" type="button" data-i18n="aiApply"></button>
+    </details>
+
+    <details class="card" open>
+      <summary data-i18n="exportTitle"></summary>
+      <div class="export-grid">
+        <button id="expPdf" type="button" class="primary big" data-i18n="exportPdf"></button>
+        <button id="expEpub" type="button" class="primary big" data-i18n="exportEpub"></button>
+        <button id="expDocx" type="button" data-i18n="exportDocx"></button>
+        <button id="expHtml" type="button" data-i18n="exportHtml"></button>
+        <button id="expMd" type="button" data-i18n="exportMd"></button>
+        <button id="expJson" type="button" data-i18n="exportJson"></button>
+        <button id="impJsonBtn" type="button" data-i18n="importJson"></button>
+        <input id="impJson" type="file" accept=".json,application/json" hidden>
+      </div>
+      <h3 data-i18n="preflight"></h3>
+      <ul id="preflightList"></ul>
+      <p class="hint" data-i18n="pdfNote"></p>
+      <p class="hint" data-i18n="epubNote"></p>
+      <p class="hint advanced-only" data-i18n="docxNote"></p>
+    </details>
+
+    <details class="card">
+      <summary data-i18n="settings"></summary>
+      <label class="check"><input id="churchMode" type="checkbox"><span data-i18n="churchMode"></span></label>
+      <p class="hint" data-i18n="churchDesc"></p>
+      <label class="check"><input id="paidDemo" type="checkbox"><span data-i18n="paidDemo"></span></label>
+      <label class="check"><input id="focusMode" type="checkbox"><span data-i18n="focusMode"></span></label>
+      <label class="check"><input id="highContrast" type="checkbox"><span data-i18n="highContrast"></span></label>
+      <label><span data-i18n="fontScale"></span>
+        <select id="fontScale">
+          <option value="small" data-i18n="fontSmall"></option>
+          <option value="normal" selected data-i18n="fontNormal"></option>
+          <option value="large" data-i18n="fontLarge"></option>
+        </select></label>
+    </details>
+  </div>
+</main>
+
+<footer><p>BookForge Studio v1.0.0 · <span data-i18n="localOnly"></span></p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

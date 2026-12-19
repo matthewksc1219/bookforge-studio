@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BookForge Studio">
+  <rect width="512" height="512" rx="96" fill="#16283d"/>
+  <!-- open book, warm paper pages -->
+  <path d="M256 150c-38-28-92-36-142-24v238c50-12 104-4 142 24z" fill="#f7f0df"/>
+  <path d="M256 150c38-28 92-36 142-24v238c-50-12-104-4-142 24z" fill="#efe3c8"/>
+  <path d="M256 150v238" stroke="#c9b98f" stroke-width="6"/>
+  <!-- text lines -->
+  <g stroke="#8a7a55" stroke-width="11" stroke-linecap="round">
+    <path d="M146 196c30-6 58-3 82 8"/>
+    <path d="M146 240c30-6 58-3 82 8"/>
+    <path d="M146 284c30-6 58-3 82 8"/>
+    <path d="M284 204c24-11 52-14 82-8"/>
+    <path d="M284 248c24-11 52-14 82-8"/>
+  </g>
+  <!-- orange bookmark ribbon -->
+  <path d="M338 118h46v150l-23-22-23 22z" fill="#e08a3c"/>
+  <!-- spine base -->
+  <path d="M114 364c50-12 104-4 142 24 38-28 92-36 142-24v26c-50-12-104-4-142 24-38-28-92-36-142-24z" fill="#e08a3c"/>
+</svg>
